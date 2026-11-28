@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>人体彩绘 · Studio — 面板预览</title>
+<link rel="stylesheet" href="../web/panel.css" />
+<style>
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: radial-gradient(120% 100% at 50% 0%, #1d1a2b 0%, #0d0b14 70%);
+    display: flex; align-items: flex-start; justify-content: center; padding: 22px;
+    font-family: "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  }
+  .node {
+    width: 468px; height: 900px; border: 1px solid #4a3670; border-radius: 12px;
+    background: #1a1327; overflow: hidden; box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6);
+    display: flex; flex-direction: column;
+  }
+  .node-title {
+    height: 28px; flex: 0 0 28px; display: flex; align-items: center; gap: 6px;
+    padding: 0 10px; background: linear-gradient(180deg, #3f2e5c, #33254c);
+    color: #ffd7ef; font-size: 12px; font-weight: 600; letter-spacing: 0.03em;
+    border-bottom: 1px solid #4a3670;
+  }
+  .node-title span.dot { width: 6px; height: 6px; border-radius: 50%; background: #ff6fc0; box-shadow: 0 0 8px #ff6fc0; }
+  .node-body { flex: 1 1 auto; min-height: 0; }
+</style>
+</head>
+<body>
+  <div class="node">
+    <div class="node-title"><span class="dot"></span>人体彩绘 · Studio</div>
+    <div class="node-body" id="panel"></div>
+  </div>
+
+  <script type="module">
+    import { SPEC } from "../web/studio_spec.js";
+    import { buildPanel } from "../web/panel_dom.js";
+
+    const values = {};
+    for (const [name, field] of Object.entries(SPEC.fields)) {
+      values[name] = SPEC.initial?.[name] ?? field.default ?? (field.options ? field.options[0] : "");
+    }
+
+    const ui = buildPanel({
+      spec: SPEC,
+      getValue: (name) => values[name],
+      onValue: (name, value) => { values[name] = value; },
+    });
+
+    const host = document.getElementById("panel");
+    host.style.height = "100%";
+    host.appendChild(ui.root);
+  </script>
+</body>
+</html>

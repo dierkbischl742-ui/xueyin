@@ -1,0 +1,103 @@
+/* 人体彩绘 · Studio —— 节点面板样式（与参考设计一致的深紫分区面板） */
+
+.bp-root {
+  --bp-ink: #efe8ff;
+  --bp-dim: #b9a7dd;
+  --bp-accent: #ff6fc0;
+  --bp-accent-2: #b173ff;
+  --bp-line: #3c2d5c;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 6px 6px 8px;
+  background:
+    radial-gradient(120% 80% at 50% 0%, #2a1b40 0%, rgba(20, 14, 31, 0) 60%),
+    linear-gradient(180deg, #1b1428 0%, #120d1c 100%);
+  color: var(--bp-ink);
+  font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  font-size: 12px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.bp-root * { box-sizing: border-box; }
+.bp-scroll {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 3px;
+  scrollbar-width: thin;
+  scrollbar-color: #4a3674 transparent;
+}
+.bp-scroll::-webkit-scrollbar { width: 8px; }
+.bp-scroll::-webkit-scrollbar-track { background: transparent; }
+.bp-scroll::-webkit-scrollbar-thumb { background: #3f2f61; border-radius: 4px; }
+.bp-scroll::-webkit-scrollbar-thumb:hover { background: #59417f; }
+
+.bp-section {
+  border: 1px solid var(--bp-line);
+  border-radius: 9px;
+  background: linear-gradient(180deg, rgba(62, 44, 96, 0.42) 0%, rgba(29, 21, 45, 0.78) 100%);
+  margin: 6px 0 8px;
+  padding: 7px 8px 9px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.bp-head { display: flex; align-items: center; gap: 7px; padding: 1px 2px 7px; }
+.bp-head.bp-clickable { cursor: pointer; user-select: none; }
+.bp-bar {
+  width: 3px; height: 13px; border-radius: 2px;
+  background: linear-gradient(180deg, var(--bp-accent), var(--bp-accent-2));
+  box-shadow: 0 0 6px rgba(255, 111, 192, 0.75);
+}
+.bp-title {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
+  color: #ff8ccb; text-shadow: 0 0 8px rgba(255, 111, 192, 0.35); white-space: nowrap;
+}
+.bp-head::after {
+  content: ""; flex: 1 1 auto; height: 1px;
+  background: linear-gradient(90deg, rgba(255, 111, 192, 0.4), rgba(255, 111, 192, 0));
+}
+.bp-caret { color: #ff8ccb; font-size: 10px; transition: transform 0.15s ease; }
+.bp-collapsed .bp-caret { transform: rotate(-90deg); }
+.bp-collapsed .bp-grid { display: none; }
+
+.bp-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 8px; }
+.bp-cell { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.bp-cell.bp-wide { grid-column: 1 / -1; }
+.bp-cell.bp-cell-stack { flex-direction: column; align-items: stretch; gap: 4px; }
+.bp-label {
+  flex: 0 0 auto; max-width: 52%; padding: 3px 7px; border-radius: 5px;
+  background: rgba(74, 54, 112, 0.72); border: 1px solid #4b3877; color: #dcccff;
+  font-size: 11px; line-height: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.bp-cell.bp-wide .bp-label { max-width: 74%; }
+.bp-control { position: relative; flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 4px; }
+.bp-control:not(.bp-flat)::after {
+  content: "▾"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  color: #a58bd4; font-size: 9px; pointer-events: none;
+}
+.bp-select, .bp-input, .bp-text {
+  box-sizing: border-box; width: 100%; min-width: 0; height: 25px; padding: 0 18px 0 7px;
+  background: linear-gradient(180deg, #1d152c, #171122);
+  color: var(--bp-ink); border: 1px solid #4b3877; border-radius: 6px;
+  font: inherit; font-size: 11px; outline: none;
+  appearance: none; -webkit-appearance: none; text-overflow: ellipsis;
+}
+.bp-input, .bp-btn { height: 25px; }
+.bp-input { padding-right: 6px; }
+.bp-text { height: auto; padding: 4px 6px; line-height: 1.45; resize: none; }
+.bp-select:hover, .bp-input:hover, .bp-text:hover { border-color: #6b48a8; }
+.bp-select:focus, .bp-input:focus, .bp-text:focus {
+  border-color: var(--bp-accent-2); box-shadow: 0 0 0 1px rgba(177, 115, 255, 0.35);
+}
+.bp-select option { background: #191227; color: #efe8ff; }
+.bp-input::-webkit-outer-spin-button,
+.bp-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.bp-btn {
+  height: 23px; padding: 0 7px; border-radius: 6px; border: 1px solid #4b3877;
+  background: linear-gradient(180deg, #3a2a5b, #261b3d); color: #ffd7ef;
+  font-size: 11px; line-height: 1; cursor: pointer;
+}
+.bp-btn:hover { border-color: var(--bp-accent-2); }
+.bp-foot {
+  padding: 2px 4px 6px; color: #7d6ba3; font-size: 10px; letter-spacing: 0.02em;
+}

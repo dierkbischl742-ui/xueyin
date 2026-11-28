@@ -1,0 +1,11 @@
+[project]
+name = "comfyui-bodypaintstudio"
+version = "1.0.0"
+description = "人体彩绘 Studio：分组面板式人体彩绘提示词节点（主题风格/人物/装扮/动作场景/16 部位风格/其他参数）"
+license = { text = "MIT" }
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[tool.comfy]
+DisplayName = "人体彩绘 · Studio"
