@@ -431,6 +431,16 @@ QUALITY_NEGATIVE = (
     "duplicate pattern, obvious photoshop seams"
 )
 
+# 「写真」模式用的一套画质词与负向：不含 body-painting / painted skin 之类的彩绘指纹
+PHOTO_QUALITY_POSITIVE = (
+    "professional portrait photography, natural skin texture, crisp detail, sharp focus, 8k"
+)
+
+PHOTO_QUALITY_NEGATIVE = (
+    "blurry, low resolution, jpeg artifacts, watermark, text, signature, "
+    "bad anatomy, deformed hands, extra fingers, fused limbs, obvious photoshop seams"
+)
+
 # Appended only when the node's `artistic_guard` toggle is on. Keeps output
 # leaning towards editorial body-art rather than adult content.
 GUARD_NEGATIVE = (
@@ -466,3 +476,83 @@ def style_prompt(key):
 
 def style_negative(key):
     return STYLES[key]["negative"]
+
+# ---------------------------------------------------------------------------
+# 妆发扩展（选项取自 ComfyUI-Luori-Sunset 的 lr 库：整体妆容预设 / 底妆 /
+# 眼影 / 发色模式 / 发色色调，这里改写成可直接进提示词的英文短语）
+# 键 = 下拉里的中文标签，值 = 英文提示词片段；顺序就是下拉顺序。
+# ---------------------------------------------------------------------------
+
+MAKEUP_PRESETS = {
+    "自然裸妆": "a light, barely-there makeup look with soft brows and muted nude lips",
+    "清透裸粉妆": "a sheer base with soft pink blush and glossy nude-pink lips",
+    "蜜桃珊瑚妆": "a light base with peachy blush and soft coral lips",
+    "奶茶棕妆": "a soft-matte base with milk-tea brown eye makeup and muted milk-tea lips",
+    "豆沙柔雾妆": "a fine soft-matte base with restrained eye makeup and muted bean-paste lips",
+    "清透水光妆": "a sheer dewy base with softly shimmering eyes and glassy translucent lips",
+    "明艳红唇妆": "a clean base with crisp eyeliner and a sharply defined bright red lip",
+    "浆果色妆容": "a fine base with deep brown eye makeup and vivid berry lips",
+    "大地色妆容": "low-saturation earthy makeup, warm and understated",
+    "小烟熏妆": "a softly blended light smoky eye makeup",
+    "伪素颜妆": "a sheer no-makeup makeup look",
+}
+
+MAKEUP_BASE = {
+    "轻薄自然": "a thin, natural base that keeps the skin's real texture",
+    "水润光泽": "a dewy finish with a soft sheen on the cheekbones and the centre of the face",
+    "柔雾半哑光": "a soft semi-matte base with controlled shine and a faint glow left",
+    "干净哑光": "a clean matte base with fine texture and very little reflection",
+    "缎光底妆": "an even satin finish with soft light-to-shadow transitions",
+    "清透提亮": "a sheer base with subtle brightening through the centre of the face and even tone",
+    "暖调自然": "a warm-toned natural base with moderate coverage",
+    "冷调清透": "a neutral-cool luminous base with a translucent surface",
+    "商业精修底妆": "an evenly toned, clean-edged base that still keeps fine skin texture",
+    "胶片自然底妆": "a lightly covering base that stays natural under film grain",
+    "玻璃光泽": "a clear glassy gloss across the skin",
+    "粉雾哑光": "a fine powdery matte finish",
+}
+
+EYESHADOWS = {
+    "裸米色": "nude beige eyeshadow swept lightly over the lids",
+    "柔桃色": "soft peach eyeshadow blended over the upper lid and outer lower lash line",
+    "玫瑰棕": "low-saturation rose-brown eyeshadow in soft layers",
+    "奶茶棕": "light milk-tea brown eyeshadow diffused out from the lash roots",
+    "暖棕色": "warm brown eyeshadow deepening the outer corners and the crease",
+    "冷灰褐": "cool taupe eyeshadow shaping a restrained crease",
+    "珊瑚色": "sheer coral eyeshadow laid softly over the lids",
+    "灰粉色": "low-saturation dusty pink eyeshadow blended around the eyes",
+    "香槟细闪": "champagne shimmer concentrated on the centre of the upper lids",
+    "金棕色": "a golden-brown sheen layered with deeper brown outer corners",
+    "砖红色": "brick-red eyeshadow focused on the outer corner and the lower lash line",
+    "梅子色": "deep plum eyeshadow at the outer corners for a tapered depth",
+    "烟灰色": "smoky gray eyeshadow fading from the lash line up into the crease",
+    "橄榄金": "low-saturation olive green overlaid with fine gold shimmer",
+    "薰衣草紫": "soft lavender-purple eyeshadow",
+    "薄荷绿": "sheer mint-green eyeshadow",
+    "冷调银灰": "pearlescent cool silver-gray eyeshadow",
+    "珠光白": "brightening pearl white eyeshadow",
+}
+
+# 发色模式是控制项：基础发色 = 不写色调；进阶染发 = 允许写「发色色调」
+HAIR_MODES = ("基础发色", "进阶染发")
+
+HAIR_UNDERTONES = {
+    "自然中性色调": "a near-neutral, natural undertone",
+    "温暖棕调": "a soft warm brown undertone",
+    "红棕底调": "a clear but restrained red-brown undertone",
+    "金色底调": "a bright, fine golden undertone",
+    "蜂蜜暖调": "a honey-warm undertone between gold and light brown",
+    "铜色底调": "a copper-red undertone with a metallic sheen",
+    "灰调": "a low-saturation cool ash undertone",
+    "蓝黑反光": "a deep blue-black sheen visible only in the highlights",
+    "酒红底调": "a deep burgundy undertone",
+    "米金底调": "a soft, low-saturation beige-gold undertone",
+    "珍珠冷光": "a pearl sheen alternating silver white and pale gray",
+    "玫瑰粉调": "a soft, low-saturation rosy-pink undertone",
+    "烟熏色调": "a smoky gray tone of lowered lightness",
+    "轻微虹彩": "a subtle cool-warm iridescence that shifts with the angle",
+    "灰蓝底调": "a cool ash-blue undertone",
+    "紫灰底调": "a soft lavender-gray undertone",
+    "薄荷底调": "a clear mint-green undertone",
+    "银灰光泽": "a metallic silver-gray sheen",
+}

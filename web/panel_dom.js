@@ -21,10 +21,29 @@ function clampNumber(value, min, max, integer) {
   return next;
 }
 
+/** 字段定义：后端输入（fields）或纯前端字段（frontendFields，如种子模式）。 */
+export function fieldSpec(spec, name) {
+  return (spec.fields && spec.fields[name]) || (spec.frontendFields && spec.frontendFields[name]) || null;
+}
+
+/** 面板字段对应的 ComfyUI 控件名（默认同名，种子模式映射到 control_after_generate）。 */
+export function widgetName(spec, name) {
+  const field = fieldSpec(spec, name);
+  return (field && field.widget) || name;
+}
+
+/** 下拉的「显示标签 → 控件真值」映射，例如 随机 → randomize。 */
+function labelToValue(spec, label) {
+  if (spec.values && Object.prototype.hasOwnProperty.call(spec.values, label)) return spec.values[label];
+  return label;
+}
+
 function buildCell(ctx, name, span) {
-  const spec = ctx.spec.fields[name];
+  const spec = fieldSpec(ctx.spec, name);
   if (!spec) return null;
-  const current = ctx.getValue(name);
+  const raw = ctx.getValue(name);
+  // 带 values 映射的下拉：控件里存的是真值（如 randomize），面板显示中文标签
+  const current = spec.values ? labelToValue(spec, String(raw ?? "")) : raw;
 
   const cell = document.createElement("div");
   cell.className = "bp-cell" + (span >= 2 ? " bp-wide" : "");
@@ -43,7 +62,7 @@ function buildCell(ctx, name, span) {
     input.className = "bp-select";
     for (const option of spec.options || []) {
       const opt = document.createElement("option");
-      opt.value = option;
+      opt.value = String(labelToValue(spec, option));
       opt.textContent = option;
       input.appendChild(opt);
     }
@@ -179,7 +198,7 @@ export function buildPanel({ spec, getValue, onValue, footer }) {
 export function syncControls(ui, spec, getValue) {
   if (!ui) return;
   for (const [name, element] of Object.entries(ui.controls)) {
-    const field = spec.fields[name] || {};
+    const field = fieldSpec(spec, name) || {};
     const value = getValue(name);
     if (field.type === "combo") {
       const text = String(value ?? "");
