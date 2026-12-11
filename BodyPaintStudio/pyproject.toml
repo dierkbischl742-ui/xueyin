@@ -7,5 +7,8 @@ readme = "README.md"
 requires-python = ">=3.9"
 dependencies = []
 
+[project.urls]
+Repository = "https://github.com/dierkbischl742-ui/xueyin/tree/main/BodyPaintStudio"
+
 [tool.comfy]
 DisplayName = "人体彩绘 · Studio"

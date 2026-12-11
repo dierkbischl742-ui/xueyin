@@ -1,0 +1,17 @@
+[project]
+name = "comfyui-guofeng-bodypaint"
+version = "1.0.0"
+description = "中国风人体彩绘节点：部位适配 / 国风题材 / 道教图式（太极·八卦·四象·暗八仙·朝元图式）/ 配色技法 / 摄影打光 / 留白与合规，输出正负向提示词"
+license = { text = "MIT" }
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["comfyui", "prompt", "body painting", "chinese", "taoist", "国风", "人体彩绘"]
+
+[project.urls]
+Repository = "https://github.com/dierkbischl742-ui/xueyin/tree/main/GuofengBodyPaint"
+
+[tool.comfy]
+PublisherId = ""
+DisplayName = "中国风人体彩绘"
+Icon = ""
