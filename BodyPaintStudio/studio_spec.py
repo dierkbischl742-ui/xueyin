@@ -43,7 +43,7 @@ except ImportError:  # 独立测试
         detail_phrase,
     )
 
-STYLE_ORDER = list(STYLES.keys())          # 35 种风格，保持 paint_data 里的分组顺序
+STYLE_ORDER = list(STYLES.keys())          # 55 种风格，保持 paint_data 里的分组顺序
 STYLE_LABELS = [STYLES[k]["zh"] for k in STYLE_ORDER]
 
 # ---------------------------------------------------------------------------
@@ -782,7 +782,7 @@ PHOTO_STYLE_POOL = list(PHOTO_STYLES.keys())
 
 # ---------------------------------------------------------------------------
 # 场景库（第一批，来自《Luori-Sunset 场景分类大全》）
-# 只做「核心场景地点 31」+「具体室内地点 66」两类，其余分类下一轮再补。
+# 只做「核心场景地点 35」+「具体室内地点 66」两类，其余分类下一轮再补。
 # 键名里的「居住·」等前缀只是分类标记，提示词里不出现。
 # 原文的「情趣场景」拆成独立下拉「情趣场景」（40 档），与本库并列、互斥。
 # ---------------------------------------------------------------------------
@@ -818,6 +818,11 @@ SCENE_CORE = OrderedDict([
     ("沙滩", "on a beach of fine soft white sand"),
     ("竹林", "in a stand of tall green bamboo"),
     ("湖边", "on a lakeside with shimmering water"),
+    # 古风建筑（新增）
+    ("宫殿", "in a grand Chinese palace hall with vermilion columns and gilded beams"),
+    ("道观", "in a mountain Taoist temple with dark timber halls and a stone courtyard"),
+    ("寺庙", "in an old Buddhist temple courtyard with stone lanterns and weathered eaves"),
+    ("亭子", "in a lakeside Chinese pavilion with upturned eaves and open railings"),
 ])
 
 SCENE_INDOOR = OrderedDict([

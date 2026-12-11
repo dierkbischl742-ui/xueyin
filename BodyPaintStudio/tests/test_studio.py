@@ -54,7 +54,7 @@ class SchemaTest(unittest.TestCase):
             self.assertIn("彩绘种类-%s" % region, S.FIELDS)
 
     def test_style_catalog_size(self):
-        self.assertEqual(len(S.STYLE_ORDER), 35)
+        self.assertEqual(len(S.STYLE_ORDER), 55)
         self.assertEqual(len(S.STYLE_LABELS), len(set(S.STYLE_LABELS)))
 
     def test_web_spec_matches_python(self):
@@ -561,7 +561,7 @@ class BuilderTest(unittest.TestCase):
         inner = S.FIELDS["室内细分"]["options"]
         self.assertEqual(core[:2], ["随机", "不指定"])
         self.assertEqual(inner[:2], ["随机", "不指定"])
-        self.assertEqual(len(core), 31 + 2)
+        self.assertEqual(len(core), 35 + 2)
         self.assertEqual(len(inner), 66 + 2)
         self.assertEqual(S.defaults()["核心场景"], "不指定")
         self.assertEqual(S.defaults()["室内细分"], "不指定")

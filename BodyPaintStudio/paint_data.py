@@ -374,6 +374,231 @@ STYLES = {
         "negative": "matte, flat pigment",
         "tags": "glitter, sequins, holographic, sparkle",
     },
+
+    # --- 国风 · 道教（来源：国风人体彩绘标签库） --------------------------
+    "chinese_landscape": {
+        "zh": "国风青绿山水",
+        "en": "Chinese Blue-Green Landscape",
+        "prompt": (
+            "blue-green landscape body painting after classical Chinese scrolls, "
+            "layered mineral-green mountains and azurite distant peaks flowing down the back, "
+            "mist bands between the ridges, tiny pines, waterfalls and pavilions, "
+            "fine ink outlines laid over the colour wash, bare skin kept as negative space"
+        ),
+        "negative": "neon colours, fluorescent cyan, japanese ukiyo-e wave, western oil landscape",
+        "tags": "guofeng, blue-green landscape, mineral pigment, scroll",
+    },
+    "taiji_yinyang": {
+        "zh": "太极阴阳鱼",
+        "en": "Taiji Yin-Yang",
+        "prompt": (
+            "taiji yin-yang body painting, a symmetric black-and-white taiji wheel centred on the spine, "
+            "two curved fish-shaped halves flowing with the muscle, ink black against paper white, "
+            "crisp circular contour, bare skin left around the symbol"
+        ),
+        "negative": "asymmetric swirl, random spiral, neon colours, distorted circle",
+        "tags": "taiji, yin-yang, symmetry, spine axis",
+    },
+    "bagua_trigram": {
+        "zh": "八卦卦爻",
+        "en": "Bagua Trigrams",
+        "prompt": (
+            "bagua body painting, eight trigrams ringed around the shoulder blades with a small taiji at the spine, "
+            "straight broken and unbroken lines drawn with a fine liner, ink black over a pale mineral wash, "
+            "orderly rhythmic spacing"
+        ),
+        "negative": "wrong trigram lines, extra trigrams, garbled symbols, japanese onmyoji talisman, neon colours",
+        "tags": "bagua, trigram, ring layout, scapulae",
+    },
+    "four_symbols": {
+        "zh": "四象神兽",
+        "en": "Four Symbols",
+        "prompt": (
+            "four symbols body painting, azure dragon coiling over the left shoulder and arm, "
+            "white tiger on the right, vermilion bird descending on the chest, "
+            "black tortoise with its serpent wrapped around the waist, "
+            "mineral pigment with fine ink outlines, classical Chinese mythology"
+        ),
+        "negative": "western dragon with bat wings, buddhist lion, japanese koi, neon colours",
+        "tags": "four symbols, dragon, tiger, bird, tortoise",
+    },
+    "lunar_mansions": {
+        "zh": "二十八星宿",
+        "en": "Twenty-Eight Lunar Mansions",
+        "prompt": (
+            "twenty-eight lunar mansions body painting, a vertical star chart running along the spine, "
+            "each constellation drawn as fine dots joined by thin ink lines, faint silver star dust, "
+            "deep indigo wash fading into bare skin at the edges"
+        ),
+        "negative": "random dots, western zodiac wheel, neon stars, galaxy nebula photo",
+        "tags": "lunar mansions, star chart, spine, indigo",
+    },
+    "taoist_talisman": {
+        "zh": "道教符箓云篆",
+        "en": "Taoist Talisman Script",
+        "prompt": (
+            "taoist talisman body painting, cloud-seal script strokes running vertically down the inner arm, "
+            "cinnabar red and ink black, abstract seal-script structure without readable words, "
+            "aged yellow-paper tone at the borders"
+        ),
+        "negative": "readable text, garbled characters, japanese ofuda, buddhist sutra, neon colours",
+        "tags": "talisman, cloud-seal, cinnabar, inner arm",
+    },
+    "eight_immortals_treasures": {
+        "zh": "暗八仙法器",
+        "en": "Eight Immortals' Treasures",
+        "prompt": (
+            "eight immortals' treasures body painting, sword, palm-leaf fan, gourd, jade tablet, "
+            "flower basket, fish drum, flute and lotus scattered along the ribs and waist line, "
+            "each object drawn in fine ink line with muted mineral colour, ruyi clouds filling the gaps"
+        ),
+        "negative": "cartoon props, plastic sheen, readable text, neon colours",
+        "tags": "eight immortals, treasures, ribs, waist line",
+    },
+    "chaoyuan_scroll": {
+        "zh": "朝元仙仗长卷",
+        "en": "Chaoyuan Procession Scroll",
+        "prompt": (
+            "grand chaoyuan procession body painting across the full back, "
+            "taoist deities in imperial robes arranged in two rows flanking the spine as central axis, "
+            "canopy banners and auspicious clouds between them, mineral azurite, malachite and cinnabar, "
+            "fine ink linework in the manner of a Yuan-dynasty mural"
+        ),
+        "negative": "buddhist bodhisattva, japanese shrine, western angels, distorted faces, neon colours",
+        "tags": "chaoyuan, procession, full back, mural",
+    },
+    "auspicious_beasts": {
+        "zh": "仙鹤凤凰瑞兽",
+        "en": "Auspicious Beasts",
+        "prompt": (
+            "auspicious beast body painting, a pair of red-crowned cranes with spread wings across both scapulae, "
+            "a phoenix with trailing tail feathers down the back, a white deer at the waist, "
+            "fine feather linework with mineral colour and matte gold wing edges"
+        ),
+        "negative": "western eagle, peacock, cartoon bird, neon colours",
+        "tags": "crane, phoenix, deer, scapulae, feathers",
+    },
+    "interlocking_lotus": {
+        "zh": "缠枝莲宝相花",
+        "en": "Interlocking Lotus Scroll",
+        "prompt": (
+            "interlocking lotus scroll body painting, continuous baoxiang flower medallions linked by curling vine tendrils, "
+            "wrapping the arm or torso, layered mineral pigment inside fine ink outlines, "
+            "rhythmic repeating pattern that follows the limb"
+        ),
+        "negative": "random floral print, wallpaper pattern, neon colours, plastic sheen",
+        "tags": "lotus scroll, baoxiang, continuous pattern, vine",
+    },
+    "wave_cliff_border": {
+        "zh": "海水江崖纹",
+        "en": "Wave and Cliff Border",
+        "prompt": (
+            "wave-and-cliff border body painting along the waist and hip line, "
+            "layered stylised sea waves with standing rocks, azurite and malachite bands edged with gold line, "
+            "fine ink outlines, classical Chinese court textile motif"
+        ),
+        "negative": "japanese great wave, realistic ocean photo, neon colours",
+        "tags": "wave cliff, border, waist, court textile",
+    },
+    "ruyi_cloud": {
+        "zh": "祥云如意纹",
+        "en": "Ruyi Clouds",
+        "prompt": (
+            "ruyi cloud body painting, curling auspicious cloud scrolls drifting from the shoulder across the chest, "
+            "soft mineral wash with fine ink outlines and matte gold edging, "
+            "generous bare skin kept as negative space"
+        ),
+        "negative": "western cloud, cartoon cloud, heavy glitter, neon colours",
+        "tags": "ruyi, auspicious cloud, shoulder, negative space",
+    },
+    "flying_apsara": {
+        "zh": "飞天衣带",
+        "en": "Flying Apsara Ribbons",
+        "prompt": (
+            "flying apsara body painting, a dunhuang-style celestial figure suggested only by flowing ribbons "
+            "and trailing silk sashes along the shoulder blade and upper arm, "
+            "mineral pigment with fine ink linework, the body's own movement completing the figure"
+        ),
+        "negative": "buddhist statue, angel wings, ballet costume, neon colours",
+        "tags": "apsara, dunhuang, ribbons, shoulder",
+    },
+    "calligraphy_seal": {
+        "zh": "书法题诗篆印",
+        "en": "Calligraphy and Seal",
+        "prompt": (
+            "calligraphy body painting, vertical columns of running-script poetry brushed down the spine and rib side, "
+            "a small cinnabar red seal stamp as the only accent, ink black on bare skin, "
+            "wet-brush rhythm with dry-brush edges"
+        ),
+        "negative": "garbled characters, fake asian script, watermark text, japanese kanji tattoo",
+        "tags": "calligraphy, seal, vertical text, ink",
+    },
+    "cloud_collar": {
+        "zh": "云肩璎珞",
+        "en": "Painted Cloud Collar",
+        "prompt": (
+            "painted cloud collar body painting, a four-lobed ruyi cloud collar drawn across both shoulders and the upper chest, "
+            "beaded yingluo strands hanging from it, fine ink outlines with mineral colour and matte gold, "
+            "the skin beneath left bare like silk"
+        ),
+        "negative": "real fabric garment, plastic jewellery, neon colours",
+        "tags": "cloud collar, yingluo, shoulders, painted garment",
+    },
+    "immortal_isles": {
+        "zh": "十洲三岛仙山",
+        "en": "Immortal Isles",
+        "prompt": (
+            "immortal isles body painting, blue-green mountain peaks rising from a sea of clouds across the full back, "
+            "tiny pavilions and cranes among the ridges, layered mineral pigment with ink outlines, "
+            "the shoulder blades reading as mountain ridges"
+        ),
+        "negative": "japanese mount fuji, western fantasy castle, neon colours",
+        "tags": "immortal isles, cloud sea, full back, peaks",
+    },
+    "heavenly_river": {
+        "zh": "天河云水带",
+        "en": "Heavenly River Ribbon",
+        "prompt": (
+            "heavenly river body painting, a ribbon of cloud-and-water motifs falling from the nape down the spine to the waist, "
+            "silver white and pale azurite wash with fine ink curl lines, "
+            "the pattern following the body's own axis"
+        ),
+        "negative": "random streak, tribal stripe, neon colours",
+        "tags": "heavenly river, ribbon, spine, cloud water",
+    },
+    "huadian_forehead": {
+        "zh": "花钿额饰",
+        "en": "Huadian Forehead Mark",
+        "prompt": (
+            "huadian face painting, a small floral mark centred between the brows, "
+            "fine cinnabar petals with matte gold tips, minimal coverage, "
+            "natural skin left bare all around it"
+        ),
+        "negative": "full face paint, peking opera mask, cartoon sticker, neon colours",
+        "tags": "huadian, forehead, face, cinnabar",
+    },
+    "koi_lotus": {
+        "zh": "锦鲤莲塘",
+        "en": "Koi and Lotus Pond",
+        "prompt": (
+            "koi and lotus body painting on the leg, a pair of koi swimming through lotus leaves and curling water lines, "
+            "mineral cinnabar and malachite with ink outlines, "
+            "each scale detailed with a fine liner"
+        ),
+        "negative": "japanese irezumi sleeve, cartoon fish, neon colours",
+        "tags": "koi, lotus, leg, water",
+    },
+    "blend_background": {
+        "zh": "人景合一彩绘",
+        "en": "Camouflage Blend",
+        "prompt": (
+            "camouflage body painting blending the model into the backdrop, "
+            "the painted pattern continuing seamlessly into the background surface, "
+            "trompe-l'oeil silhouette aligned to the set, muted mineral palette, precise contour matching"
+        ),
+        "negative": "visible seam, mismatched colour, neon colours",
+        "tags": "blend, camouflage, trompe-l'oeil, alignment",
+    },
 }
 
 
