@@ -2,59 +2,67 @@
 
 人体彩绘题材的两个 ComfyUI 自定义节点，纯标准库实现、无第三方依赖，输出可直接接 `CLIPTextEncode` 的正 / 负向提示词。
 
-| 子目录 | 节点显示名 | 类名 | 分类 |
+| 节点 | 独立仓库（推荐用它安装） | 类名 | 分类 |
 | --- | --- | --- | --- |
-| `BodyPaintStudio/` | 人体彩绘 · Studio | `BodyPaintStudio` | `提示词/人体彩绘` |
-| `GuofengBodyPaint/` | 中国风人体彩绘 | `GuofengBodyPaint` | `提示词/中国风人体彩绘` |
+| 人体彩绘 · Studio | [ComfyUI-BodyPaintStudio](https://github.com/dierkbischl742-ui/ComfyUI-BodyPaintStudio) | `BodyPaintStudio` | `提示词/人体彩绘` |
+| 中国风人体彩绘 | [ComfyUI-GuofengBodyPaint](https://github.com/dierkbischl742-ui/ComfyUI-GuofengBodyPaint) | `GuofengBodyPaint` | `提示词/中国风人体彩绘` |
+
+> 本仓库是**源码合集**：两个节点分别放在 `BodyPaintStudio/`、`GuofengBodyPaint/` 子目录，内容与上面的独立仓库一致。
+> 要装进 ComfyUI，请用独立仓库（根目录即包），或把子目录手动拷进 `custom_nodes/`——ComfyUI 不会加载包内子目录的 `__init__.py`。
 
 ---
 
-## 一、目录结构
+## 一、安装
+
+### 方式 A：ComfyUI-Manager「Install via Git URL」（推荐）
+
+在 Manager 的安装对话框里填其中一个地址，装完重启 ComfyUI：
 
 ```
-xueyin/
-├── BodyPaintStudio/                 # 节点一：人体彩绘 · Studio
-│   ├── __init__.py                  # 节点定义（分组面板控件）+ NODE_CLASS_MAPPINGS
-│   ├── builder.py                   # 提示词组装（纯函数，可离线单测）
-│   ├── paint_data.py                # 彩绘标签库
-│   ├── studio_spec.py               # 面板分区 spec（唯一数据源）
-│   ├── web/                         # 前端面板：bodypaint_studio.js / panel_dom.js / studio_spec.js / panel.css
-│   ├── tools/                       # gen_web_spec.py / make_demo_workflow.py / preview.html
-│   ├── tests/                       # test_studio.py / test_makeup.py
-│   ├── workflows/示例_人体彩绘.json
-│   ├── pyproject.toml · README.md
-│   └── （无 LICENSE，随仓库根授权）
-└── GuofengBodyPaint/                # 节点二：中国风人体彩绘
-    ├── __init__.py                  # 25 个控件 + 默认值 + tooltip，注册 /guofeng_bodypaint/compose
-    ├── builder.py                   # 提示词组装（纯函数）
-    ├── guofeng_data.py              # 国风 / 道教图式标签库
-    ├── routes.py                    # 面板实时预览接口
-    ├── web/                         # panel.js / panel.css / panel_spec.js
-    ├── docs/                        # 标签库文档 + 面板预览图
-    ├── tools/                       # gen_web_spec.py / make_demo_workflow.py / make_preview_html.py / preview.html
-    ├── tests/test_builder.py
-    ├── workflows/示例_国风人体彩绘.json
-    ├── LICENSE · pyproject.toml · README.md
-    └── _oneoff_parts4.py            # 一次性数据整理脚本（不参与运行）
+https://github.com/dierkbischl742-ui/ComfyUI-BodyPaintStudio.git
+https://github.com/dierkbischl742-ui/ComfyUI-GuofengBodyPaint.git
 ```
 
-> ComfyUI 不加载包内子目录的 `__init__.py`。本仓库是**合集**，安装时必须把对应子目录整个拷进 `custom_nodes/`，见下节。
+### 方式 B：手动 git clone
 
----
+```powershell
+cd "<ComfyUI路径>\custom_nodes"
+git clone https://github.com/dierkbischl742-ui/ComfyUI-BodyPaintStudio.git
+git clone https://github.com/dierkbischl742-ui/ComfyUI-GuofengBodyPaint.git
+```
 
-## 二、安装
+### 方式 C：从本合集里拷子目录
 
 ```powershell
 git clone https://github.com/dierkbischl742-ui/xueyin.git
-# 二选一（或都装）
-Copy-Item .\xueyin\BodyPaintStudio    "<ComfyUI路径>\custom_nodes\" -Recurse
-Copy-Item .\xueyin\GuofengBodyPaint   "<ComfyUI路径>\custom_nodes\" -Recurse
+Copy-Item .\xueyin\BodyPaintStudio   "<ComfyUI路径>\custom_nodes\ComfyUI-BodyPaintStudio"  -Recurse
+Copy-Item .\xueyin\GuofengBodyPaint  "<ComfyUI路径>\custom_nodes\ComfyUI-GuofengBodyPaint" -Recurse
 ```
 
 装好后重启 ComfyUI，画布双击搜索 **人体彩绘 · Studio** / **中国风人体彩绘**。
 示例工作流用 `工作流 → 打开` 载入各自 `workflows/` 下的 json。
 
-不想开 ComfyUI 也能看界面：双击子目录里的 `tools/preview.html`（国风节点加 `?random` 可看随机态）。
+不想开 ComfyUI 也能看界面：双击节点目录里的 `tools/preview.html`（国风节点加 `?random` 可看随机态）。
+
+### 关于 Manager 的「搜索安装」
+
+Manager 的搜索走 ComfyUI 官方注册表 registry.comfy.org，**只有已发布的包能被搜到**。
+这两个包目前尚未发布到注册表，所以在搜索框里搜不到、只会提示「未找到」；请用上面的 Git URL 方式安装。
+（发布到注册表后此处会更新为可直接搜索的 CNR ID。）
+
+---
+
+## 二、目录结构
+
+```
+xueyin/
+├── BodyPaintStudio/                 # = dierkbischl742-ui/ComfyUI-BodyPaintStudio
+│   ├── __init__.py builder.py paint_data.py studio_spec.py pyproject.toml README.md .gitignore
+│   ├── tests/ tools/ web/ workflows/
+└── GuofengBodyPaint/                # = dierkbischl742-ui/ComfyUI-GuofengBodyPaint
+    ├── __init__.py builder.py guofeng_data.py routes.py pyproject.toml README.md LICENSE .gitignore
+    ├── docs/ tests/ tools/ web/ workflows/
+```
 
 ---
 
@@ -70,18 +78,16 @@ Copy-Item .\xueyin\GuofengBodyPaint   "<ComfyUI路径>\custom_nodes\" -Recurse
 ## 四、离线测试与产物生成
 
 ```powershell
-# 默认面板 spec / 示例工作流 / 预览页（在对应子目录内执行）
-python tools/gen_web_spec.py
-python tools/make_demo_workflow.py
-
-# 离线单测
-python -m pytest tests -q          # 或 python tests/test_builder.py
+# 在对应子目录内执行
+python tools/gen_web_spec.py          # 重新生成 web/*_spec.js（产物，勿手改）
+python tools/make_demo_workflow.py    # 重新生成 workflows/ 示例
+python tests/test_studio.py           # BodyPaintStudio：137 项断言
+python tests/test_makeup.py           # BodyPaintStudio：13 项断言
+python tests/test_builder.py          # GuofengBodyPaint：14 组断言
 ```
-
-`web/*_spec.js` 由 `tools/gen_web_spec.py` 生成的产物，**不要手改**。
 
 ---
 
 ## 五、许可
 
-`GuofengBodyPaint/LICENSE` 为 MIT；两个节点均为 MIT 授权。
+两个节点均为 MIT 授权（`GuofengBodyPaint/LICENSE`）。
