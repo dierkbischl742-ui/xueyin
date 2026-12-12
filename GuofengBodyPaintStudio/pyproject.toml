@@ -1,0 +1,16 @@
+[project]
+name = "comfyui-guofengbodypaintstudio"
+version = "1.0.0"
+description = "国风人体彩绘 · Studio —— 四列分区面板的国风人体彩绘提示词节点（部位×纹样、国风场景、氛围感觉、情趣场景特选档）"
+license = { text = "MIT" }
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/dierkbischl742-ui/xueyin/tree/main/GuofengBodyPaintStudio"
+
+[tool.comfy]
+PublisherId = "xueyin"
+DisplayName = "国风人体彩绘 · Studio"
+Icon = ""

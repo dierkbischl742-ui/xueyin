@@ -1,13 +1,14 @@
 # 雪垠 · ComfyUI 节点合集（xueyin）
 
-人体彩绘题材的两个 ComfyUI 自定义节点，纯标准库实现、无第三方依赖，输出可直接接 `CLIPTextEncode` 的正 / 负向提示词。
+人体彩绘题材的 ComfyUI 自定义节点，纯标准库实现、无第三方依赖，输出可直接接 `CLIPTextEncode` 的正 / 负向提示词。
 
-| 节点 | 独立仓库（推荐用它安装） | 类名 | 分类 |
-| --- | --- | --- | --- |
-| 人体彩绘 · Studio | [ComfyUI-BodyPaintStudio](https://github.com/dierkbischl742-ui/ComfyUI-BodyPaintStudio) | `BodyPaintStudio` | `提示词/人体彩绘` |
-| 中国风人体彩绘 | [ComfyUI-GuofengBodyPaint](https://github.com/dierkbischl742-ui/ComfyUI-GuofengBodyPaint) | `GuofengBodyPaint` | `提示词/中国风人体彩绘` |
+| 节点 | 独立仓库（推荐用它安装） | 类名 | 分类 | 注册表 ID |
+| --- | --- | --- | --- | --- |
+| 人体彩绘 · Studio | [ComfyUI-BodyPaintStudio](https://github.com/dierkbischl742-ui/ComfyUI-BodyPaintStudio) | `BodyPaintStudio` | `提示词/人体彩绘` | `comfyui-bodypaintstudio` |
+| 中国风人体彩绘 | [ComfyUI-GuofengBodyPaint](https://github.com/dierkbischl742-ui/ComfyUI-GuofengBodyPaint) | `GuofengBodyPaint` | `提示词/中国风人体彩绘` | `comfyui-guofeng-bodypaint` |
+| 国风人体彩绘 · Studio | [ComfyUI-GuofengBodyPaintStudio](https://github.com/dierkbischl742-ui/ComfyUI-GuofengBodyPaintStudio) | `GuofengBodyPaintStudio` | `提示词/国风人体彩绘` | 待发布 |
 
-> 本仓库是**源码合集**：两个节点分别放在 `BodyPaintStudio/`、`GuofengBodyPaint/` 子目录，内容与上面的独立仓库一致。
+> 本仓库是**源码合集**：三个节点分别放在 `BodyPaintStudio/`、`GuofengBodyPaint/`、`GuofengBodyPaintStudio/` 子目录，内容与上面的独立仓库一致。
 > 要装进 ComfyUI，请用独立仓库（根目录即包），或把子目录手动拷进 `custom_nodes/`——ComfyUI 不会加载包内子目录的 `__init__.py`。
 
 ---
@@ -21,6 +22,7 @@
 ```
 https://github.com/dierkbischl742-ui/ComfyUI-BodyPaintStudio.git
 https://github.com/dierkbischl742-ui/ComfyUI-GuofengBodyPaint.git
+https://github.com/dierkbischl742-ui/ComfyUI-GuofengBodyPaintStudio.git
 ```
 
 ### 方式 B：手动 git clone
@@ -29,26 +31,29 @@ https://github.com/dierkbischl742-ui/ComfyUI-GuofengBodyPaint.git
 cd "<ComfyUI路径>\custom_nodes"
 git clone https://github.com/dierkbischl742-ui/ComfyUI-BodyPaintStudio.git
 git clone https://github.com/dierkbischl742-ui/ComfyUI-GuofengBodyPaint.git
+git clone https://github.com/dierkbischl742-ui/ComfyUI-GuofengBodyPaintStudio.git
 ```
 
 ### 方式 C：从本合集里拷子目录
 
 ```powershell
 git clone https://github.com/dierkbischl742-ui/xueyin.git
-Copy-Item .\xueyin\BodyPaintStudio   "<ComfyUI路径>\custom_nodes\ComfyUI-BodyPaintStudio"  -Recurse
-Copy-Item .\xueyin\GuofengBodyPaint  "<ComfyUI路径>\custom_nodes\ComfyUI-GuofengBodyPaint" -Recurse
+Copy-Item .\xueyin\BodyPaintStudio       "<ComfyUI路径>\custom_nodes\ComfyUI-BodyPaintStudio"       -Recurse
+Copy-Item .\xueyin\GuofengBodyPaint      "<ComfyUI路径>\custom_nodes\ComfyUI-GuofengBodyPaint"      -Recurse
+Copy-Item .\xueyin\GuofengBodyPaintStudio "<ComfyUI路径>\custom_nodes\ComfyUI-GuofengBodyPaintStudio" -Recurse
 ```
 
-装好后重启 ComfyUI，画布双击搜索 **人体彩绘 · Studio** / **中国风人体彩绘**。
-示例工作流用 `工作流 → 打开` 载入各自 `workflows/` 下的 json。
+装好后重启 ComfyUI，画布双击搜索 **人体彩绘 · Studio** / **中国风人体彩绘** / **国风人体彩绘 · Studio**。
+示例工作流用 `工作流 → 打开` 载入各自 `workflows/` 下的 json（文件名均为 ASCII：`example_*.json`）。
 
-不想开 ComfyUI 也能看界面：双击节点目录里的 `tools/preview.html`（国风节点加 `?random` 可看随机态）。
+不想开 ComfyUI 也能看界面：双击节点目录里的 `tools/preview.html`（国风节点加 `?random` 可看随机态；Studio 类面板可用 `preview_full.html`）。
 
 ### 关于 Manager 的「搜索安装」
 
-Manager 的搜索走 ComfyUI 官方注册表 registry.comfy.org，**只有已发布的包能被搜到**。
-这两个包目前尚未发布到注册表，所以在搜索框里搜不到、只会提示「未找到」；请用上面的 Git URL 方式安装。
-（发布到注册表后此处会更新为可直接搜索的 CNR ID。）
+Manager 的搜索走 ComfyUI 官方注册表 registry.comfy.org，**只有已发布且审核通过的包能被搜到**：
+
+- `comfyui-bodypaintstudio`、`comfyui-guofeng-bodypaint` 已发布（Publisher `xueyin`），1.0.1 已审核通过、可按 ID 安装；更新的版本审核中
+- `comfyui-guofengbodypaintstudio`（国风人体彩绘 · Studio）尚未发布到注册表，搜索会是「未找到」，请用 Git URL 安装
 
 ---
 
@@ -56,22 +61,26 @@ Manager 的搜索走 ComfyUI 官方注册表 registry.comfy.org，**只有已发
 
 ```
 xueyin/
-├── BodyPaintStudio/                 # = dierkbischl742-ui/ComfyUI-BodyPaintStudio
+├── BodyPaintStudio/                  # = dierkbischl742-ui/ComfyUI-BodyPaintStudio
 │   ├── __init__.py builder.py paint_data.py studio_spec.py pyproject.toml README.md .gitignore
-│   ├── tests/ tools/ web/ workflows/
-└── GuofengBodyPaint/                # = dierkbischl742-ui/ComfyUI-GuofengBodyPaint
-    ├── __init__.py builder.py guofeng_data.py routes.py pyproject.toml README.md LICENSE .gitignore
-    ├── docs/ tests/ tools/ web/ workflows/
+│   ├── tests/ tools/ web/ workflows/example_bodypaint.json
+├── GuofengBodyPaint/                 # = dierkbischl742-ui/ComfyUI-GuofengBodyPaint
+│   ├── __init__.py builder.py guofeng_data.py routes.py pyproject.toml README.md LICENSE .gitignore
+│   ├── docs/ tests/ tools/ web/ workflows/example_guofeng_bodypaint.json
+└── GuofengBodyPaintStudio/           # = dierkbischl742-ui/ComfyUI-GuofengBodyPaintStudio
+    ├── __init__.py builder.py guofeng_studio_data.py guofeng_studio_spec.py pyproject.toml README.md LICENSE .gitignore
+    ├── docs/（标签库 / 示例输出 / 面板预览） tests/ tools/ web/ workflows/example_guofeng_studio.json
 ```
 
 ---
 
-## 三、两个节点的分工
+## 三、三个节点的分工
 
-- **BodyPaintStudio**：主题风格 / 人物 / 装扮 / 动作场景 / 16 个部位彩绘风格 / 其他参数，偏向「现代人体彩绘写真」的整体出片控制，四路输出（正向 / 彩绘片段 / 负向 / 参数说明）。
-- **GuofengBodyPaint**：先定部位（背部整幅 / 肩胛 / 手臂 / 腰腹肋侧 / 面部…），再选国风题材与道教图式（太极、八卦、四象、暗八仙、朝元图式…），带配色技法、摄影打光、留白与合规确认、7 个一键模板；除安全项外所有标签可切「随机」。
+- **BodyPaintStudio**（67 个控件）：主题风格 / 人物 / 装扮 / 动作场景 / 16 个部位彩绘风格 / 其他参数，偏向「现代人体彩绘写真」的整体出片控制。
+- **GuofengBodyPaint**（25 个控件）：先定部位（背部整幅 / 肩胛 / 手臂 / 腰腹肋侧 / 面部…），再选国风题材与道教图式（太极、八卦、四象、暗八仙、朝元图式…），带 7 个一键模板；除安全项外所有标签可切「随机」。
+- **GuofengBodyPaintStudio**（106 个控件）：把 Studio 的四列分区面板做成国风版——部位 × 40 种国风纹样先行，再叠国风流派、妆发、装扮身段、国风场景、氛围感觉、构图打光；情趣场景单独成特选档。
 
-各自细节见子目录内的 `README.md`。
+三者都是四路输出：正向提示词 / 彩绘片段 / 负向提示词 / 参数说明。细节见各自子目录的 `README.md`。
 
 ---
 
@@ -81,13 +90,15 @@ xueyin/
 # 在对应子目录内执行
 python tools/gen_web_spec.py          # 重新生成 web/*_spec.js（产物，勿手改）
 python tools/make_demo_workflow.py    # 重新生成 workflows/ 示例
-python tests/test_studio.py           # BodyPaintStudio：137 项断言
+
+python tests/test_studio.py           # BodyPaintStudio：138 项断言
 python tests/test_makeup.py           # BodyPaintStudio：13 项断言
 python tests/test_builder.py          # GuofengBodyPaint：14 组断言
+python tests/test_studio.py           # GuofengBodyPaintStudio：14 项断言
 ```
 
 ---
 
 ## 五、许可
 
-两个节点均为 MIT 授权（`GuofengBodyPaint/LICENSE`）。
+三个节点均为 MIT 授权（各自目录内附 `LICENSE` 或随仓库根授权）。
