@@ -1,7 +1,7 @@
 // 面板 DOM 构建（纯前端，不依赖 ComfyUI 的 app.js）
 // 这样同一套结构既能挂在节点上，也能用 tools/preview.html 离线预览。
 
-export const PANEL_MIN_HEIGHT = 660;
+export const PANEL_MIN_HEIGHT = 640;
 
 export function injectStylesheet(href, id = "bp-studio-styles") {
   if (document.getElementById(id)) return;
@@ -46,7 +46,7 @@ function buildCell(ctx, name, span) {
   const current = spec.values ? labelToValue(spec, String(raw ?? "")) : raw;
 
   const cell = document.createElement("div");
-  cell.className = "bp-cell" + (span >= 2 ? " bp-wide" : "");
+  cell.className = "bp-cell" + (span >= 2 ? " bp-half" : "");
 
   const label = document.createElement("span");
   label.className = "bp-label";
@@ -115,7 +115,7 @@ function buildCell(ctx, name, span) {
     const commit = () => ctx.onValue(name, input.value);
     input.addEventListener("change", commit);
     input.addEventListener("blur", commit);
-    cell.classList.add("bp-cell-stack");
+    cell.classList.add("bp-cell-stack", "bp-wide");
     control.classList.add("bp-flat");
     control.appendChild(input);
   }
@@ -142,14 +142,16 @@ function buildSection(ctx, section) {
   head.appendChild(bar);
   head.appendChild(title);
 
-  if (section.collapsed !== undefined) {
-    const caret = document.createElement("span");
-    caret.className = "bp-caret";
-    caret.textContent = "▾";
-    head.appendChild(caret);
-    head.classList.add("bp-clickable");
-    head.addEventListener("click", () => box.classList.toggle("bp-collapsed"));
-  }
+  const caret = document.createElement("span");
+  caret.className = "bp-caret";
+  caret.textContent = "▾";
+  head.appendChild(caret);
+  head.classList.add("bp-clickable");
+  head.title = section.collapsed ? "点击展开" : "点击折叠";
+  head.addEventListener("click", () => {
+    box.classList.toggle("bp-collapsed");
+    head.title = box.classList.contains("bp-collapsed") ? "点击展开" : "点击折叠";
+  });
 
   const grid = document.createElement("div");
   grid.className = "bp-grid";

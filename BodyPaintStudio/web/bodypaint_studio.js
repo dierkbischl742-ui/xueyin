@@ -9,8 +9,8 @@ import { buildPanel, injectStylesheet, syncControls, PANEL_MIN_HEIGHT } from "./
 
 const NODE_TYPE = "BodyPaintStudio";
 const CSS_URL = new URL("./panel.css", import.meta.url).href;
-const NODE_MIN_WIDTH = 470;
-const NODE_MIN_HEIGHT = 900;
+const NODE_MIN_WIDTH = 1000;
+const NODE_MIN_HEIGHT = 860;
 
 function getWidget(node, name) {
   return node.widgets?.find((w) => w.name === name);
