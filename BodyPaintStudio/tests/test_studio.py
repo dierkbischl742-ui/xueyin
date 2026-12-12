@@ -33,7 +33,7 @@ class SchemaTest(unittest.TestCase):
                 for name, span in row:
                     self.assertTrue(name in S.FIELDS or name in S.FRONTEND_FIELDS,
                                     "%s 既不在 FIELDS 也不在 FRONTEND_FIELDS 里" % name)
-                    self.assertIn(span, (1, 2))
+                    self.assertIn(span, (1, 2, 3, 4))
                     seen.append(name)
         self.assertEqual(len(seen), len(set(seen)), "面板里有重复字段")
         expected = set(S.FIELDS) | set(S.FRONTEND_FIELDS)
@@ -896,23 +896,29 @@ class BuilderTest(unittest.TestCase):
         tips = json.loads(info)["提示"]
         self.assertTrue(any("侧身回望" in t and "拉扯" in t for t in tips), tips)
 
-    def test_paint_section_two_per_row(self):
+    def test_paint_section_four_per_row(self):
         paint = [s for s in S.SECTIONS if s["id"] == "paint"][0]
         self.assertEqual(len(S.REGION_NAMES), 16)
-        self.assertEqual(len(paint["rows"]), 8)
+        self.assertEqual(len(paint["rows"]), 4, "16 个部位应排成 4 行（每行 4 个）")
         flat = []
         for row in paint["rows"]:
-            self.assertEqual(len(row), 2, row)
-            self.assertEqual([span for _, span in row], [1, 1], row)
+            self.assertEqual(len(row), 4, row)
+            self.assertEqual([span for _, span in row], [1, 1, 1, 1], row)
             flat.extend(name for name, _ in row)
         self.assertEqual(flat, ["彩绘种类-%s" % r for r in S.REGION_NAMES])
 
     def test_paint_rows_odd_length_pads_last(self):
         rows = S._paint_rows(["面部", "颈部", "肩部"])
         self.assertEqual(rows, [
-            [("彩绘种类-面部", 1), ("彩绘种类-颈部", 1)],
-            [("彩绘种类-肩部", 2)],
+            [("彩绘种类-面部", 2), ("彩绘种类-颈部", 1), ("彩绘种类-肩部", 1)],
         ])
+        self.assertEqual(sum(span for _, span in rows[0]), S.GRID_COLUMNS)
+
+    def test_every_section_uses_four_column_grid(self):
+        for section in S.SECTIONS:
+            for row in section["rows"]:
+                self.assertLessEqual(sum(span for _, span in row), S.GRID_COLUMNS,
+                                     "%s 的一行超过 4 列" % section["id"])
 
     def test_nsfw_section_contents(self):
         ids = [s["id"] for s in S.SECTIONS]
@@ -922,7 +928,7 @@ class BuilderTest(unittest.TestCase):
         nsfw = [s for s in S.SECTIONS if s["id"] == "nsfw"][0]
         names = [c[0] for row in nsfw["rows"] for c in row]
         self.assertEqual(names, ["情趣场景", "融合姿势", "男女性爱姿势", "自慰姿势"])
-        self.assertEqual([span for row in nsfw["rows"] for _, span in row], [2, 2, 2, 2])
+        self.assertEqual([span for row in nsfw["rows"] for _, span in row], [1, 1, 1, 1])
         self.assertTrue(nsfw.get("collapsed"), "NSFW 组应默认折叠（与其他参数一致）")
         action = [s for s in S.SECTIONS if s["id"] == "action"][0]
         action_names = [c[0] for row in action["rows"] for c in row]

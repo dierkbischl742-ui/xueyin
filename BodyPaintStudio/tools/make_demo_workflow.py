@@ -66,7 +66,7 @@ def build():
 
 
 def main():
-    target = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "workflows", "示例_人体彩绘.json")
+    target = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "workflows", "example_bodypaint.json")
     os.makedirs(os.path.dirname(target), exist_ok=True)
     with open(target, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(build(), fh, ensure_ascii=False, indent=2)

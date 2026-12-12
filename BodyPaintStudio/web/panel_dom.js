@@ -46,7 +46,10 @@ function buildCell(ctx, name, span) {
   const current = spec.values ? labelToValue(spec, String(raw ?? "")) : raw;
 
   const cell = document.createElement("div");
-  cell.className = "bp-cell" + (span >= 2 ? " bp-half" : "");
+  // 4 列布局：每排 4 个，行数随字段数增长（文本框也只占 1 列）；
+  // 占 2 列以上的格子靠 grid-column 跨列（彩绘种类末行补位时用到）。
+  cell.className = "bp-cell";
+  if (span > 1) cell.style.gridColumn = "span " + span;
 
   const label = document.createElement("span");
   label.className = "bp-label";
@@ -67,7 +70,9 @@ function buildCell(ctx, name, span) {
       input.appendChild(opt);
     }
     input.value = String(current ?? "");
+    input.title = String(current ?? "");
     input.addEventListener("change", () => {
+      input.title = input.value;
       ctx.onValue(name, input.value);
     });
     control.appendChild(input);
@@ -115,7 +120,7 @@ function buildCell(ctx, name, span) {
     const commit = () => ctx.onValue(name, input.value);
     input.addEventListener("change", commit);
     input.addEventListener("blur", commit);
-    cell.classList.add("bp-cell-stack", "bp-wide");
+    cell.classList.add("bp-cell-stack");
     control.classList.add("bp-flat");
     control.appendChild(input);
   }
@@ -206,6 +211,7 @@ export function syncControls(ui, spec, getValue) {
       const text = String(value ?? "");
       const has = Array.from(element.options || []).some((opt) => opt.value === text);
       if (has) element.value = text;
+      element.title = text;
     } else if (document.activeElement !== element) {
       element.value = value ?? "";
     }

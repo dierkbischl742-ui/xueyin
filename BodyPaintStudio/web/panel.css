@@ -74,7 +74,6 @@
 
 .bp-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 8px; }
 .bp-cell { display: flex; align-items: center; gap: 5px; min-width: 0; }
-.bp-cell.bp-half { grid-column: span 2; }
 .bp-cell.bp-wide { grid-column: 1 / -1; }
 .bp-cell.bp-cell-stack { flex-direction: column; align-items: stretch; gap: 4px; }
 .bp-label {
