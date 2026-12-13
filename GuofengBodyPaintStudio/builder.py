@@ -358,18 +358,23 @@ def generate(values):
     sensual_on = merged.get("情趣开关", "关闭") == "开启"
     sensual_parts, sensual_labels = [], []
     if sensual_on:
-        for field, mapping in (("情趣场景", D.SENSUAL_SCENES),
-                               ("情趣氛围", D.SENSUAL_MOODS),
-                               ("情趣光线", D.SENSUAL_LIGHTS)):
+        # 成人向数据隔离在独立模块：开关关闭时根本不导入
+        try:
+            from . import adult_sensual_data as A
+        except ImportError:  # 脱离包上下文（离线测试 / 直接运行）
+            import adult_sensual_data as A
+        for field, mapping in (("情趣场景", A.SENSUAL_SCENES),
+                               ("情趣氛围", A.SENSUAL_MOODS),
+                               ("情趣光线", A.SENSUAL_LIGHTS)):
             text, label = picked(field, mapping)
             if text:
                 sensual_parts.append(text)
                 sensual_labels.append(label)
         level = merged.get("情趣强度", "中等")
-        sensual_parts.append(D.SENSUAL_LEVELS.get(level, ""))
-        sensual_parts.append(D.PRIVACY.get(merged.get("私密感", D.UNSET), ""))
-        sensual_parts.append(D.FABRIC_FEELS.get(merged.get("布料氛围", D.UNSET), ""))
-        sensual_parts.append(D.SENSUAL_PROPS.get(merged.get("情趣道具", "无"), ""))
+        sensual_parts.append(A.SENSUAL_LEVELS.get(level, ""))
+        sensual_parts.append(A.PRIVACY.get(merged.get("私密感", D.UNSET), ""))
+        sensual_parts.append(A.FABRIC_FEELS.get(merged.get("布料氛围", D.UNSET), ""))
+        sensual_parts.append(A.SENSUAL_PROPS.get(merged.get("情趣道具", "无"), ""))
 
     # ---- 彩绘（部位 × 图案 + 题材层）----
     fragment_parts, paint_detail, paint_notes = _resolve_paint(values, merged, rng, notes)
@@ -461,7 +466,7 @@ def generate(values):
     if merged.get("金饰") == "不点金":
         negative_parts.append("gold, metallic sheen, glitter")
     if sensual_on:
-        negative_parts.append(D.NEGATIVE_SENSUAL_GUARD)
+        negative_parts.append(A.NEGATIVE_SENSUAL_GUARD)
         negative_parts.append("ugly anatomy, extra limbs, cropped hands")
     elif merged.get("艺术向保护", "开启") == "开启":
         negative_parts.append(D.NEGATIVE_ART_GUARD)

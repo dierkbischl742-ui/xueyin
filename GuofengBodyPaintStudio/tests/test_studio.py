@@ -125,5 +125,32 @@ class BuilderTest(unittest.TestCase):
         self.assertIn("plum garden", overridden)
 
 
+
+
+class AdultIsolationTest(unittest.TestCase):
+    """「情趣场景」档必须隔离在 adult_sensual_data.py 里，默认关闭时不加载、不输出。"""
+
+    def _forget_adult_module(self):
+        for name in list(sys.modules):
+            if name.endswith("adult_sensual_data"):
+                del sys.modules[name]
+
+    def test_disabled_by_default_never_imports_adult_module(self):
+        self._forget_adult_module()
+        positive, fragment, negative, info = generate({})
+        loaded = [m for m in sys.modules if m.endswith("adult_sensual_data")]
+        self.assertFalse(loaded, "开关关闭时不应导入成人向数据模块：%s" % loaded)
+        for token in ("velvet daybed", "candlelight as the only source", "silk sleep mask",
+                      "explicit genital detail"):
+            self.assertNotIn(token, positive + fragment + negative)
+        self.assertIn("情趣场景（特选）：关闭", info)
+
+    def test_enabled_pulls_adult_module(self):
+        positive, _, negative, info = generate({"情趣开关": "开启", "情趣场景": "烛光房间",
+                                                 "情趣氛围": "缱绻旖旎", "情趣道具": "羽毛"})
+        self.assertIn("in a room lit only by candlelight", positive)
+        self.assertIn("explicit genital detail", negative)
+        self.assertIn("情趣场景（特选）", info)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

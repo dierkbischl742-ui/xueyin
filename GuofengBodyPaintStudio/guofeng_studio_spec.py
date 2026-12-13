@@ -9,9 +9,11 @@ from collections import OrderedDict
 
 try:  # ComfyUI 包内加载
     from . import guofeng_studio_data as D
+    from . import adult_sensual_data as A
     from .builder import DEFAULT_SELECTION
 except ImportError:  # 离线测试 / 直接运行
     import guofeng_studio_data as D
+    import adult_sensual_data as A
     from builder import DEFAULT_SELECTION
 
 GRID_COLUMNS = 4
@@ -126,14 +128,14 @@ _combo("画面对比", _opts([UNSET], {k: v for k, v in D.CONTRASTS.items() if k
 _combo("颗粒质感", _opts([UNSET], {k: v for k, v in D.GRAINS.items() if k != UNSET}))
 
 _combo("情趣开关", ["关闭", "开启"])
-_combo("情趣场景", _opts([UNSET, RAND], {k: v for k, v in D.SENSUAL_SCENES.items()}))
-_combo("情趣氛围", _opts([UNSET, RAND], {k: v for k, v in D.SENSUAL_MOODS.items() if k != UNSET}))
-_combo("情趣光线", _opts([UNSET], {k: v for k, v in D.SENSUAL_LIGHTS.items() if k != UNSET}))
-_combo("情趣强度", list(D.SENSUAL_LEVELS))
-_combo("情趣道具", _opts(["无"], {k: v for k, v in D.SENSUAL_PROPS.items()
+_combo("情趣场景", _opts([UNSET, RAND], {k: v for k, v in A.SENSUAL_SCENES.items()}))
+_combo("情趣氛围", _opts([UNSET, RAND], {k: v for k, v in A.SENSUAL_MOODS.items() if k != UNSET}))
+_combo("情趣光线", _opts([UNSET], {k: v for k, v in A.SENSUAL_LIGHTS.items() if k != UNSET}))
+_combo("情趣强度", list(A.SENSUAL_LEVELS))
+_combo("情趣道具", _opts(["无"], {k: v for k, v in A.SENSUAL_PROPS.items()
                                 if k not in ("无", UNSET)}))
-_combo("私密感", _opts([UNSET], {k: v for k, v in D.PRIVACY.items() if k != UNSET}))
-_combo("布料氛围", _opts([UNSET], {k: v for k, v in D.FABRIC_FEELS.items() if k != UNSET}))
+_combo("私密感", _opts([UNSET], {k: v for k, v in A.PRIVACY.items() if k != UNSET}))
+_combo("布料氛围", _opts([UNSET], {k: v for k, v in A.FABRIC_FEELS.items() if k != UNSET}))
 
 # ---------------------------------------------------------------------------
 # 八、彩绘种类 · BODY / PAINT（16 个部位，每格 4 列）
