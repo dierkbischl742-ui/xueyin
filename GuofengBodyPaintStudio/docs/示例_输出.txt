@@ -1,0 +1,205 @@
+==============================================================================
+【彩绘 · 预设竹林水墨仙子】
+------------------------------------------------------------------------------
+[正向提示词]
+Chinese ink painting on the human body, the body as an unrolled scroll, body painting, adult model, painted directly on bare skin, Chinese ink-wash painting on bare skin, wet ink diffusion, xuan-paper tonality translated onto skin, ink bleeding softly at the edges, a living body as the canvas, black and white photography, rich tonal grayscale, fine skin and pigment texture, an adult East Asian woman with a natural skin tone, calm expression, Chinese, aged 20 to 30, naturally light, softly glowing skin, feminine grace, slender delicate brush lines, soft curves, a light sweep of rouge high on the cheekbones, cinnabar orange-red lips, a loose Wei-Jin style robe with flowing wide sleeves, smooth silk with a soft sheen, worn neatly, everything fastened, embroidered cloth shoes, standing naturally with feet slightly apart and shoulders relaxed, one long water sleeve lifted and floating outward, the body turned about fifteen degrees from the camera, deep inside a bamboo grove, early morning, incense smoke curling upward, the background falling away softly, zen ethereal mood, poetic mood, soft diffused light, no hard shadow across the body's contours, neutral white balance around 4500-5000K, accurate skin and pigment colour, bamboo growing vertically painted on the shoulders, beaded yingluo loops painted on the left arm, bamboo growing vertically painted on the sides of the waist, a blue-green landscape unrolling across the surface painted on the whole back, a medium painted area, following muscle fibres and bone ridges, ink black line work on bare skin, baimiao outline style, splashed ink brushwork, expressive wet edges, the composition mirrored symmetrically on the spine as central axis, bare unpainted skin dominant, half of the body left unpainted, matte gold only on the outlines, never filling an area, no lettering, abstract seal-like marks only at most, elbows, knees and wrists held slightly bent, never locked straight, 85mm lens, f/8, whole body sharp, three-quarter view, ink mist between bamboo culms, pale wash dissolving into bare skin, professional body art photography, fine brushwork meeting real skin texture, highly detailed, natural skin pores visible
+
+[彩绘片段]
+bamboo growing vertically painted on the shoulders, beaded yingluo loops painted on the left arm, bamboo growing vertically painted on the sides of the waist, a blue-green landscape unrolling across the surface painted on the whole back
+
+[负向提示词]
+neon colors, fluorescent cyan, high saturation, heavy glitter, gold glitter, full-body coverage without bare skin, modern objects, plastic texture, 3D render, cyberpunk, japanese kimono, torii gate, buddhist statue, bodhisattva, garbled characters, wrong trigram lines, text watermark, distorted anatomy, extra fingers, frontal symmetric pose, photo studio portrait, child, teen, minor, deformed face, melted pattern edges, airbrushed plastic skin, blurry brush strokes, misplaced pattern across the wrong body part, text, letters, calligraphy, signature, watermark, lingerie, bedroom setting, explicit nudity, spread legs, sexual act, provocative pose, cropped nudity
+
+[参数说明]
+【国风人体彩绘 · Studio】方案：竹林水墨仙子
+方案要点：水墨要「留白」，皮肤本身就是宣纸；别把整片背涂满
+流派：水墨国画｜载体：人体国画｜生成模式：自动随机部位
+部位 × 图案：肩部 → 竹；左手臂 → 璎珞纹；腰侧 → 竹；背部 → 山水长卷
+配色：墨黑白描｜技法：泼墨写意｜面积：中面积｜排布：顺肌理走
+动作身段：自然站立 / 水袖轻扬
+场景：国风室外：竹林深处
+氛围感觉：禅意空灵＋诗意
+情趣场景（特选）：关闭｜艺术向保护：开启
+拍摄：柔和散射光 / 85mm f/8 / 中性4500-5000K / 不指定
+细节密度：6/10｜出图类型：彩绘｜留白：留白50%
+合规：已确认成年人 + 肖像/拍摄授权。
+种子：7（「随机」项与「随机图案」都由它决定，固定即复现）
+随机命中：摄影风格=黑白摄影
+
+==============================================================================
+【写真 · 同一套设定（已隔离彩绘）】
+------------------------------------------------------------------------------
+[正向提示词]
+photograph of a real person, clean bare skin, natural complexion, black and white photography, rich tonal grayscale, fine skin and pigment texture, an adult East Asian woman with a natural skin tone, calm expression, Chinese, aged 20 to 30, naturally light, softly glowing skin, feminine grace, slender delicate brush lines, soft curves, a light sweep of rouge high on the cheekbones, cinnabar orange-red lips, a loose Wei-Jin style robe with flowing wide sleeves, smooth silk with a soft sheen, worn neatly, everything fastened, embroidered cloth shoes, standing naturally with feet slightly apart and shoulders relaxed, one long water sleeve lifted and floating outward, the body turned about fifteen degrees from the camera, deep inside a bamboo grove, early morning, incense smoke curling upward, the background falling away softly, zen ethereal mood, poetic mood, soft diffused light, no hard shadow across the body's contours, neutral white balance around 4500-5000K, accurate skin and pigment colour, elbows, knees and wrists held slightly bent, never locked straight, 85mm lens, f/8, whole body sharp, three-quarter view, professional portrait photography, clean bare skin with natural complexion, highly detailed, real skin pores visible, sharp focus on the face, honest colour
+
+[彩绘片段]
+
+
+[负向提示词]
+body paint, painted skin, pigment on skin, oil paint strokes, brush marks, tattoo, sticker, decal, watermark, text, logo, neon colors, high saturation, plastic skin, wax figure look, 3D render, CGI, anime, illustration, distorted anatomy, extra fingers, deformed face, blurry, low resolution, child, teen, minor, lingerie, bedroom setting, explicit nudity, spread legs, sexual act, provocative pose, cropped nudity
+
+[参数说明]
+【国风人体彩绘 · Studio】方案：竹林水墨仙子
+方案要点：水墨要「留白」，皮肤本身就是宣纸；别把整片背涂满
+出图类型：写真（与彩绘完全隔离）｜摄影风格：黑白摄影
+部位 × 图案：不参与（写真模式，彩绘片段输出留空）
+已隔离的彩绘项：载体=人体国画，覆盖形式=分部位，发光效果=关闭，面积=中面积，排布=顺肌理走，配色=墨黑白描，技法=泼墨写意，构图=脊柱中轴对称，留白=留白50%，金饰=金仅走线，文字=不生成文字，生成模式=自动随机部位，彩绘种类-肩部=竹，彩绘种类-左手臂=随机图案，彩绘种类-腰侧=随机图案，彩绘种类-背部=山水长卷
+写真模式：载体 / 部位 × 图案 / 题材层 / 配色技法 / 留白金饰文字 / 构图 全部不参与，负向改为「无彩绘」专用词；要画图案请把「出图类型」切回彩绘。
+动作身段：自然站立 / 水袖轻扬
+场景：国风室外：竹林深处
+氛围感觉：禅意空灵＋诗意
+情趣场景（特选）：关闭｜艺术向保护：开启
+拍摄：柔和散射光 / 85mm f/8 / 中性4500-5000K / 不指定
+细节密度：6/10｜出图类型：写真（隔离彩绘）｜留白：不参与（写真）
+合规：已确认成年人 + 肖像/拍摄授权。
+种子：7（「随机」项与「随机图案」都由它决定，固定即复现）
+随机命中：摄影风格=黑白摄影
+
+==============================================================================
+【彩绘 · 满背朝元图式】
+------------------------------------------------------------------------------
+[正向提示词]
+Chinese ink painting on the human body, the body as an unrolled scroll, body painting, adult model, painted directly on bare skin, gongbi fine-line heavy-colour painting, a precise even outline first, then mineral pigment filled flat inside it, a living body as the canvas, minimalist photography, generous negative space, one visual centre, soft studio light, an adult East Asian woman with a natural skin tone, calm expression, Chinese, aged 20 to 30, naturally light, softly glowing skin, feminine grace, slender delicate brush lines, soft curves, a light sweep of rouge high on the cheekbones, cinnabar orange-red lips, a Tang-style high-waisted ruqun with a wide sash under the bust, smooth silk with a soft sheen, worn neatly, everything fastened, embroidered cloth shoes, standing naturally with feet slightly apart and shoulders relaxed, the body turned about fifteen degrees from the camera, in the main hall of an old temple with dark timber columns, incense smoke curling upward, the background falling away softly, mysterious eerie mood, soft diffused light, no hard shadow across the body's contours, neutral white balance around 4500-5000K, accurate skin and pigment colour, a phoenix with wings spread painted on the shoulders, a blue-green landscape unrolling across the surface painted on the left arm, lingzhi fungus with layered ruyi caps painted on the sides of the waist, a taiji yin-yang symbol painted on the whole back, a medium painted area, mirrored symmetrically on the spine as central axis, muted azurite blue and malachite green, desaturated dusty mineral pigment, iron-wire fine liner detailing, precise even strokes, taiji yin-yang symbol placed on the body's central axis, a pair of cranes with spread wings across the scapulae, wings opening as the arms raise, a grand procession of Taoist deities in imperial robes, eight principal gods flanking the spine, all gazes converging toward the nape, the composition mirrored symmetrically on the spine as central axis, bare unpainted skin kept as negative space, roughly forty percent of the body, matte gold only on the outlines, never filling an area, no lettering, abstract seal-like marks only at most, elbows, knees and wrists held slightly bent, never locked straight, 85mm lens, f/8, whole body sharp, three-quarter view, eight trigrams arranged around the shoulder blades, Azure Dragon on the left shoulder, White Tiger on the right, auspicious clouds and cranes flowing down to the waist, cinnabar accents at the seals, professional body art photography, fine brushwork meeting real skin texture, highly detailed, natural skin pores visible
+
+[彩绘片段]
+a phoenix with wings spread painted on the shoulders, a blue-green landscape unrolling across the surface painted on the left arm, lingzhi fungus with layered ruyi caps painted on the sides of the waist, a taiji yin-yang symbol painted on the whole back
+
+[负向提示词]
+neon colors, fluorescent cyan, high saturation, heavy glitter, gold glitter, full-body coverage without bare skin, modern objects, plastic texture, 3D render, cyberpunk, japanese kimono, torii gate, buddhist statue, bodhisattva, garbled characters, wrong trigram lines, text watermark, distorted anatomy, extra fingers, frontal symmetric pose, photo studio portrait, child, teen, minor, deformed face, melted pattern edges, airbrushed plastic skin, blurry brush strokes, misplaced pattern across the wrong body part, text, letters, calligraphy, signature, watermark, lingerie, bedroom setting, explicit nudity, spread legs, sexual act, provocative pose, cropped nudity
+
+[参数说明]
+【国风人体彩绘 · Studio】方案：满背朝元图式
+方案要点：道教满背最强方案：脊柱为中轴，八主神分列两侧，视线汇向颈后
+流派：工笔重彩｜载体：人体国画｜生成模式：自动随机部位
+部位 × 图案：肩部 → 青鸾凤凰；左手臂 → 山水长卷；腰侧 → 灵芝；背部 → 太极图
+题材层：太极阴阳鱼 / 仙鹤 / 朝元图式行列
+配色：石青石绿｜技法：细笔勾线｜面积：中面积｜排布：脊柱中轴对称
+动作身段：自然站立
+场景：国风室内：古刹大殿
+氛围感觉：神秘诡异
+情趣场景（特选）：关闭｜艺术向保护：开启
+拍摄：柔和散射光 / 85mm f/8 / 中性4500-5000K / 不指定
+细节密度：6/10｜出图类型：彩绘｜留白：留白40%
+合规：已确认成年人 + 肖像/拍摄授权。
+种子：12（「随机」项与「随机图案」都由它决定，固定即复现）
+随机命中：摄影风格=极简摄影
+
+==============================================================================
+【写真 · 满背朝元图式同设定（图案全部隔离）】
+------------------------------------------------------------------------------
+[正向提示词]
+photograph of a real person, clean bare skin, natural complexion, minimalist photography, generous negative space, one visual centre, soft studio light, an adult East Asian woman with a natural skin tone, calm expression, Chinese, aged 20 to 30, naturally light, softly glowing skin, feminine grace, slender delicate brush lines, soft curves, a light sweep of rouge high on the cheekbones, cinnabar orange-red lips, a Tang-style high-waisted ruqun with a wide sash under the bust, smooth silk with a soft sheen, worn neatly, everything fastened, embroidered cloth shoes, standing naturally with feet slightly apart and shoulders relaxed, the body turned about fifteen degrees from the camera, in the main hall of an old temple with dark timber columns, incense smoke curling upward, the background falling away softly, mysterious eerie mood, soft diffused light, no hard shadow across the body's contours, neutral white balance around 4500-5000K, accurate skin and pigment colour, elbows, knees and wrists held slightly bent, never locked straight, 85mm lens, f/8, whole body sharp, three-quarter view, professional portrait photography, clean bare skin with natural complexion, highly detailed, real skin pores visible, sharp focus on the face, honest colour
+
+[彩绘片段]
+
+
+[负向提示词]
+body paint, painted skin, pigment on skin, oil paint strokes, brush marks, tattoo, sticker, decal, watermark, text, logo, neon colors, high saturation, plastic skin, wax figure look, 3D render, CGI, anime, illustration, distorted anatomy, extra fingers, deformed face, blurry, low resolution, child, teen, minor, lingerie, bedroom setting, explicit nudity, spread legs, sexual act, provocative pose, cropped nudity
+
+[参数说明]
+【国风人体彩绘 · Studio】方案：满背朝元图式
+方案要点：道教满背最强方案：脊柱为中轴，八主神分列两侧，视线汇向颈后
+出图类型：写真（与彩绘完全隔离）｜摄影风格：极简摄影
+部位 × 图案：不参与（写真模式，彩绘片段输出留空）
+已隔离的彩绘项：载体=人体国画，覆盖形式=分部位，发光效果=关闭，面积=中面积，排布=脊柱中轴对称，配色=石青石绿，技法=细笔勾线，构图=脊柱中轴对称，留白=留白40%，金饰=金仅走线，文字=不生成文字，生成模式=自动随机部位，道教图式=太极阴阳鱼，瑞兽灵禽=仙鹤，仙境典故=朝元图式行列，彩绘种类-肩部=随机图案，彩绘种类-左手臂=随机图案，彩绘种类-腰侧=随机图案，彩绘种类-背部=太极图
+写真模式：载体 / 部位 × 图案 / 题材层 / 配色技法 / 留白金饰文字 / 构图 全部不参与，负向改为「无彩绘」专用词；要画图案请把「出图类型」切回彩绘。
+动作身段：自然站立
+场景：国风室内：古刹大殿
+氛围感觉：神秘诡异
+情趣场景（特选）：关闭｜艺术向保护：开启
+拍摄：柔和散射光 / 85mm f/8 / 中性4500-5000K / 不指定
+细节密度：6/10｜出图类型：写真（隔离彩绘）｜留白：不参与（写真）
+合规：已确认成年人 + 肖像/拍摄授权。
+种子：12（「随机」项与「随机图案」都由它决定，固定即复现）
+随机命中：摄影风格=极简摄影
+
+==============================================================================
+【彩绘 · 情趣·烛光卧室（特选档）】
+------------------------------------------------------------------------------
+[正向提示词]
+Chinese ink painting on the human body, the body as an unrolled scroll, body painting, adult model, painted directly on bare skin, Chinese ink-wash painting on bare skin, wet ink diffusion, xuan-paper tonality translated onto skin, ink bleeding softly at the edges, a living body as the canvas, minimalist photography, generous negative space, one visual centre, soft studio light, an adult East Asian woman with a natural skin tone, calm expression, Chinese, aged 20 to 30, naturally light, softly glowing skin, feminine grace, slender delicate brush lines, soft curves, a light sweep of rouge high on the cheekbones, cinnabar orange-red lips, lace-trimmed lingerie set, sheer fabric letting light through, worn neatly, everything fastened, embroidered cloth shoes, standing naturally with feet slightly apart and shoulders relaxed, the body turned about fifteen degrees from the camera, on the second floor of an old wine house, incense smoke curling upward, the background falling away softly, romantic dreamy mood, soft diffused light, no hard shadow across the body's contours, neutral white balance around 4500-5000K, accurate skin and pigment colour, in a room lit only by candlelight, languid intimate atmosphere, soft and lingering, warm candlelight as the only source, the sensual setting is clearly readable in the frame, a clearly private interior space, smooth silk, a lotus in bloom painted on the shoulders, a court lady figure in fine outline painted on the left arm, a longevity medallion painted on the sides of the waist, a taiji yin-yang symbol painted on the whole back, a medium painted area, following muscle fibres and bone ridges, cobalt blue pigment on natural skin, blue-and-white contrast, layered cobalt shading, iron-wire fine liner detailing, precise even strokes, the composition mirrored symmetrically on the spine as central axis, bare unpainted skin kept as negative space, roughly forty percent of the body, matte gold only on the outlines, never filling an area, no lettering, abstract seal-like marks only at most, elbows, knees and wrists held slightly bent, never locked straight, 85mm lens, f/8, whole body sharp, three-quarter view, sheer fabric catching candle light, painted line work continuing under the cloth, professional body art photography, fine brushwork meeting real skin texture, highly detailed, natural skin pores visible
+
+[彩绘片段]
+a lotus in bloom painted on the shoulders, a court lady figure in fine outline painted on the left arm, a longevity medallion painted on the sides of the waist, a taiji yin-yang symbol painted on the whole back
+
+[负向提示词]
+neon colors, fluorescent cyan, high saturation, heavy glitter, gold glitter, full-body coverage without bare skin, modern objects, plastic texture, 3D render, cyberpunk, japanese kimono, torii gate, buddhist statue, bodhisattva, garbled characters, wrong trigram lines, text watermark, distorted anatomy, extra fingers, frontal symmetric pose, photo studio portrait, child, teen, minor, deformed face, melted pattern edges, airbrushed plastic skin, blurry brush strokes, misplaced pattern across the wrong body part, text, letters, calligraphy, signature, watermark, explicit genital detail, exposed nipples, pornography, crude framing, latex fetish costume, cheap red-light aesthetic, distorted limbs, ugly anatomy, extra limbs, cropped hands
+
+[参数说明]
+【国风人体彩绘 · Studio】方案：情趣·烛光卧室（特选）
+方案要点：情趣场景属于特选档：艺术向保护已自动降级，负向只保留「不露骨」底线
+流派：水墨国画｜载体：人体国画｜生成模式：自动随机部位
+部位 × 图案：肩部 → 莲花；左手臂 → 仕女；腰侧 → 寿字纹；背部 → 太极图
+配色：青花蓝｜技法：细笔勾线｜面积：中面积｜排布：顺肌理走
+动作身段：自然站立
+场景：国风室内：酒肆二楼（按场景类型随机）
+氛围感觉：浪漫唯美
+情趣场景（特选）：烛光房间｜缱绻旖旎｜烛光暖调
+情趣档位：中等｜艺术向保护：已自动降级（只保留「不露骨」负向）
+拍摄：柔和散射光 / 85mm f/8 / 中性4500-5000K / 不指定
+细节密度：6/10｜出图类型：彩绘｜留白：留白40%
+合规：已确认成年人 + 肖像/拍摄授权。
+种子：11（「随机」项与「随机图案」都由它决定，固定即复现）
+随机命中：摄影风格=极简摄影
+
+==============================================================================
+【写真 · 情趣·烛光卧室（特选档）】
+------------------------------------------------------------------------------
+[正向提示词]
+photograph of a real person, clean bare skin, natural complexion, minimalist photography, generous negative space, one visual centre, soft studio light, an adult East Asian woman with a natural skin tone, calm expression, Chinese, aged 20 to 30, naturally light, softly glowing skin, feminine grace, slender delicate brush lines, soft curves, a light sweep of rouge high on the cheekbones, cinnabar orange-red lips, lace-trimmed lingerie set, sheer fabric letting light through, worn neatly, everything fastened, embroidered cloth shoes, standing naturally with feet slightly apart and shoulders relaxed, the body turned about fifteen degrees from the camera, on the second floor of an old wine house, incense smoke curling upward, the background falling away softly, romantic dreamy mood, soft diffused light, no hard shadow across the body's contours, neutral white balance around 4500-5000K, accurate skin and pigment colour, in a room lit only by candlelight, languid intimate atmosphere, soft and lingering, warm candlelight as the only source, the sensual setting is clearly readable in the frame, a clearly private interior space, smooth silk, elbows, knees and wrists held slightly bent, never locked straight, 85mm lens, f/8, whole body sharp, three-quarter view, professional portrait photography, clean bare skin with natural complexion, highly detailed, real skin pores visible, sharp focus on the face, honest colour
+
+[彩绘片段]
+
+
+[负向提示词]
+body paint, painted skin, pigment on skin, oil paint strokes, brush marks, tattoo, sticker, decal, watermark, text, logo, neon colors, high saturation, plastic skin, wax figure look, 3D render, CGI, anime, illustration, distorted anatomy, extra fingers, deformed face, blurry, low resolution, child, teen, minor, explicit genital detail, exposed nipples, pornography, crude framing, latex fetish costume, cheap red-light aesthetic, distorted limbs, ugly anatomy, extra limbs, cropped hands
+
+[参数说明]
+【国风人体彩绘 · Studio】方案：情趣·烛光卧室（特选）
+方案要点：情趣场景属于特选档：艺术向保护已自动降级，负向只保留「不露骨」底线
+出图类型：写真（与彩绘完全隔离）｜摄影风格：极简摄影
+部位 × 图案：不参与（写真模式，彩绘片段输出留空）
+已隔离的彩绘项：载体=人体国画，覆盖形式=分部位，发光效果=关闭，面积=中面积，排布=顺肌理走，配色=青花蓝，技法=细笔勾线，构图=脊柱中轴对称，留白=留白40%，金饰=金仅走线，文字=不生成文字，生成模式=自动随机部位，彩绘种类-肩部=随机图案，彩绘种类-左手臂=随机图案，彩绘种类-腰侧=随机图案，彩绘种类-背部=随机图案
+写真模式：载体 / 部位 × 图案 / 题材层 / 配色技法 / 留白金饰文字 / 构图 全部不参与，负向改为「无彩绘」专用词；要画图案请把「出图类型」切回彩绘。
+动作身段：自然站立
+场景：国风室内：酒肆二楼（按场景类型随机）
+氛围感觉：浪漫唯美
+情趣场景（特选）：烛光房间｜缱绻旖旎｜烛光暖调
+情趣档位：中等｜艺术向保护：已自动降级（只保留「不露骨」负向）
+拍摄：柔和散射光 / 85mm f/8 / 中性4500-5000K / 不指定
+细节密度：6/10｜出图类型：写真（隔离彩绘）｜留白：不参与（写真）
+合规：已确认成年人 + 肖像/拍摄授权。
+种子：11（「随机」项与「随机图案」都由它决定，固定即复现）
+随机命中：摄影风格=极简摄影
+
+==============================================================================
+【全随机（所有下拉都选随机）】
+------------------------------------------------------------------------------
+[正向提示词]
+photograph of a real person, clean bare skin, natural complexion, golden-hour photography, low warm backlight, soft rim light, long natural shadows, warm true skin tones, back view only, the face turned away and not visible, Black, aged 18 to 20, a curvy S-shaped silhouette and a narrow waistline, warm ivory skin, feminine grace, slender delicate brush lines, soft curves, a shy pressed-lips expression, hair tied back with a jade crown, silk blossoms pinned into the hair, a plum blossom mark on the forehead, cinnabar red flicked at the outer eye corners, cinnabar orange-red lips, lace-trimmed lingerie set, sheer fabric letting light through, worn neatly, everything fastened, a jade-bead waist pendant, a strapless backless bra, silk panties, stiletto heels, standing with the weight on one leg, the other leg relaxed, ribbons stretched out to both sides, weightless, a kettlebell swing hiking the bell back then driving the hips forward, a double front tuck rotating forward with both knees tucked, a full front split with the right leg forward and the left leg straight back, hands clasped behind the back, holding a flowering branch, looking back over the shoulder, a confident open stance, shoulders back, in full profile to the camera, a split held upside down in a handstand, with a man's erect penis driven deep into her vagina, its tip pressed against her cervix, in a pavilion built over the water, spring, mid-morning, soft overcast cloud, candle flames swaying, a gauze curtain in the foreground, a plain empty wall behind, zen ethereal mood, cheerful energetic mood, faded retro colour, cool moonlight, soft diffused light, no hard shadow across the body's contours, cool white balance around 5200-6000K, quiet grey-blue cast, balanced contrast, clean digital file, on the sofa of a private karaoke room, on the verge of eruption, low warm light strips, the sensual setting dominates the frame, fabric and light doing the work, a semi-open space with the outside just visible, soft fur, a lit candle on the side, all joints naturally relaxed, full body standing pose, weight on the back leg, the camera tilted up about five degrees, 50mm lens, f/8, slight spatial compression, full body shot, a horizontal 3:2 frame, professional portrait photography, clean bare skin with natural complexion, highly detailed, real skin pores visible, sharp focus on the face, honest colour
+
+[彩绘片段]
+
+
+[负向提示词]
+body paint, painted skin, pigment on skin, oil paint strokes, brush marks, tattoo, sticker, decal, watermark, text, logo, neon colors, high saturation, plastic skin, wax figure look, 3D render, CGI, anime, illustration, distorted anatomy, extra fingers, deformed face, blurry, low resolution, child, teen, minor, explicit genital detail, exposed nipples, pornography, crude framing, latex fetish costume, cheap red-light aesthetic, distorted limbs, ugly anatomy, extra limbs, cropped hands
+
+[参数说明]
+【国风人体彩绘 · Studio】方案：竹林水墨仙子
+方案要点：水墨要「留白」，皮肤本身就是宣纸；别把整片背涂满
+出图类型：写真（与彩绘完全隔离）｜摄影风格：黄金时段摄影
+部位 × 图案：不参与（写真模式，彩绘片段输出留空）
+已隔离的彩绘项：载体=面部彩绘，覆盖形式=上半身，发光效果=随机，面积=大面积覆盖，排布=散点疏布，配色=青花蓝，技法=细笔勾线，构图=顺肌理走，留白=留白30%，金饰=少量金点缀，文字=真人书写后期合成，生成模式=逐部位手选，国风题材=随机，道教图式=随机，瑞兽灵禽=随机，植物仙草=随机，暗八仙=随机，仙境典故=随机，衣冠纹样=随机，彩绘种类-肩部=竹，彩绘种类-左手臂=随机图案，彩绘种类-腰侧=随机图案，彩绘种类-背部=山水长卷
+写真模式：载体 / 部位 × 图案 / 题材层 / 配色技法 / 留白金饰文字 / 构图 全部不参与，负向改为「无彩绘」专用词；要画图案请把「出图类型」切回彩绘。
+动作身段：单腿承重 / 飞天飘带舒展 / 壶铃摆荡 / 前团两周 / 竖叉右前 / 倒立一字马·阴道深处
+提示：「国风身段」是古装身法，「健身 / 体操 / 一字马 / 融合」是现代体式，同时选会让姿态互相拉锯；建议只留一类。
+场景：国风半室外：水榭
+氛围感觉：禅意空灵＋元气满满
+情趣场景（特选）：KTV包间沙发｜一触即发｜暖色灯带
+情趣档位：浓烈｜艺术向保护：已自动降级（只保留「不露骨」负向）
+拍摄：月光冷调 / 50mm f/8 / 冷调5200-6000K / 全身立姿
+画幅：3:2横构图（建议像素 1536x1024，尺寸节点自行填）
+细节密度：6/10｜出图类型：写真（隔离彩绘）｜留白：不参与（写真）
+合规：已确认成年人 + 肖像/拍摄授权。
+种子：20261212（「随机」项与「随机图案」都由它决定，固定即复现）
+随机命中：模板=竹林水墨仙子，国风流派=青花瓷，摄影风格=黄金时段摄影，配色=青花蓝，技法=细笔勾线，面积=大面积覆盖，排布=散点疏布，人物=只拍背部不露脸，人种=黑人，年龄=18-20，身材=S型火辣曲线，肤色=暖白肤色，视角=全身，表情=羞涩抿嘴，笔画气质=女子纤细笔调，发式=束发玉冠，发饰=绢花，妆容=梅花妆，眼妆=朱砂眼尾，唇色=朱砂，视线方向=回望肩后，情绪姿态=自信，身体轴线=侧身90度，服饰=内衣·蕾丝套装，鞋类=细跟鞋，胸罩=无肩带无背带，内裤=真丝内裤，配饰=禁步，衣料=薄纱透光，穿衣状态=整齐，姿势=单腿承重，国风身段=飞天飘带舒展，手势=双手背后，道具=花枝，健身姿势=壶铃摆荡，体操姿势=前团两周，一字马姿势=竖叉右前，国风半室外=水榭，时间=上午，季节=春，天气=多云，环境元素=烛火摇曳，前景遮挡=纱帘，背景处理=留白墙面，氛围辅=元气满满，影像质感=复古褪色，光线氛围=月光冷调，色温=冷调5200-6000K，打光=柔和散射光，画面对比=标准反差，颗粒质感=无颗粒，情趣场景=KTV包间沙发，情趣氛围=一触即发，情趣光线=暖色灯带，情趣强度=浓烈，情趣道具=蜡烛，私密感=半开放，布料氛围=毛皮，载体=面部彩绘，构图=顺肌理走，留白=留白30%，金饰=少量金点缀，文字=真人书写后期合成，机位=全身立姿，角度=上仰 5 度，镜头=50mm f/8，关节处理=自然放松，覆盖形式=上半身，出图类型=写真，生成模式=逐部位手选，场景类型=国风半室外，情趣开关=开启，艺术向保护=关闭，画质词=开启，合规确认=已确认成年授权，构图尺寸=3:2横构图，融合姿势=倒立一字马·阴道深处
