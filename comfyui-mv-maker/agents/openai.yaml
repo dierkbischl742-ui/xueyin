@@ -1,0 +1,4 @@
+interface:
+  display_name: "一键MV制作 (H3数字人 · 每段17n+5帧)"
+  short_description: "Song + character image -> lip-sync MV, 17n+5 frames per segment (default 243 = 10.125s)"
+  default_prompt: "Use $comfyui-mv-maker to turn this song and character reference image into a complete MV, with every segment at 17n+5 frames (default 243 frames)."

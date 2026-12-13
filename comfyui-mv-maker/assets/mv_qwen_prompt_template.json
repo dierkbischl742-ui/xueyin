@@ -1,0 +1,83 @@
+{
+  "7": {
+    "inputs": {
+      "image": "REPLACE_ref_image.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": { "title": "数字人参考图（脚本自动填）" }
+  },
+  "28": {
+    "inputs": {
+      "source": ["31", 0]
+    },
+    "class_type": "PreviewAny",
+    "_meta": { "title": "提示词文本出口（脚本读这里）" }
+  },
+  "31": {
+    "inputs": {
+      "输入模式": "文本",
+      "提示词": "图中的女人正在唱歌",
+      "系统提示词": "",
+      "最多帧数": 24,
+      "最大边长": 1024,
+      "最大生成token": 4096,
+      "温度": 0.7,
+      "top_p": 0.9,
+      "top_k": 20,
+      "重复惩罚": 1,
+      "频率惩罚": 0,
+      "存在惩罚": 0,
+      "seed": 1071094999942858,
+      "输出think块": false,
+      "生成后自动卸载模型": true,
+      "qwen模型": ["32", 0],
+      "skill加载器": ["34", 0],
+      "图片": ["7", 0]
+    },
+    "class_type": "QwenTE_ImageInfer",
+    "_meta": {
+      "title": "Qwen 看图写 H3 提示词",
+      "aux_id": "tl2012tl/comfyUI-llama-TE",
+      "ver": "44f068d95083491fad75ba17b6f891af138e394b"
+    }
+  },
+  "32": {
+    "inputs": {
+      "模型系列": "Qwen3.8-VL",
+      "主模型": "Qwen-VL\\Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q8_0.gguf",
+      "视觉投影mmproj": "Qwen-VL\\mmproj-Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-BF16.gguf",
+      "启用思考": false,
+      "保留历史think": false,
+      "上下文长度": 8192,
+      "GPU层数": -1,
+      "KV缓存K类型": "默认(F16)",
+      "KV缓存V类型": "默认(F16)",
+      "MoE专家上CPU": false,
+      "前N层专家上CPU": 0,
+      "Qwen3.8推理强度": "xhigh",
+      "MTP推测解码": "关闭",
+      "MTP草稿token数": 2,
+      "Flash Attention": "不开启",
+      "MTP草稿模型": "无"
+    },
+    "class_type": "QwenTE_ModelLoader",
+    "_meta": {
+      "title": "Qwen 视觉模型加载器",
+      "aux_id": "tl2012tl/comfyUI-llama-TE",
+      "ver": "44f068d95083491fad75ba17b6f891af138e394b"
+    }
+  },
+  "34": {
+    "inputs": {
+      "skill": "H3视频提示词编写 [h3-prompt-writing]",
+      "加载文件名": "",
+      "加载文件内容": ""
+    },
+    "class_type": "QwenTE_SkillLoader",
+    "_meta": {
+      "title": "H3 提示词技能注入",
+      "aux_id": "tl2012tl/comfyUI-llama-TE",
+      "ver": "44f068d95083491fad75ba17b6f891af138e394b"
+    }
+  }
+}

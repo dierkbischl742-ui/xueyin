@@ -1,0 +1,819 @@
+{
+  "1": {
+    "inputs": {
+      "unet_name": "H3\\minimax_h3_hybrid_fl2va_ref2va_b25-49-int8_r.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "UNet加载器",
+      "cnr_id": "comfy-core",
+      "ver": "0.30.0"
+    }
+  },
+  "2": {
+    "inputs": {
+      "clip_name": "H3\\qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+      "type": "minimax",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "加载CLIP",
+      "cnr_id": "comfy-core",
+      "ver": "0.30.0"
+    }
+  },
+  "6": {
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "加载VAE",
+      "cnr_id": "comfy-core",
+      "ver": "0.30.0"
+    }
+  },
+  "8": {
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "加载VAE",
+      "cnr_id": "comfy-core",
+      "ver": "0.30.0"
+    }
+  },
+  "11": {
+    "inputs": {
+      "aspect_ratio": "9:16 (Portrait Widescreen)",
+      "megapixels": 0.6,
+      "multiple": 32
+    },
+    "class_type": "ResolutionSelector",
+    "_meta": {
+      "title": "分辨率选择器（aspect/megapixels 脚本填）",
+      "cnr_id": "comfy-core",
+      "ver": "0.30.0"
+    }
+  },
+  "12": {
+    "inputs": {
+      "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17",
+      "values.a": [
+        "17",
+        0
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "数学表达式",
+      "cnr_id": "comfy-core",
+      "ver": "0.30.0"
+    }
+  },
+  "13": {
+    "inputs": {
+      "image": "REPLACE_ref_image.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "参考图（脚本填同一张）",
+      "cnr_id": "comfy-core",
+      "ver": "0.30.0"
+    }
+  },
+  "14": {
+    "inputs": {
+      "image": "REPLACE_ref_image.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "参考图（脚本填同一张）",
+      "cnr_id": "comfy-core",
+      "ver": "0.30.0"
+    }
+  },
+  "16": {
+    "inputs": {
+      "prompt": [
+        "65",
+        0
+      ],
+      "width": [
+        "11",
+        0
+      ],
+      "height": [
+        "11",
+        1
+      ],
+      "length": [
+        "12",
+        1
+      ],
+      "ref_image_size": "match",
+      "clip": [
+        "2",
+        0
+      ],
+      "vae": [
+        "6",
+        0
+      ],
+      "audio_vae": [
+        "8",
+        0
+      ],
+      "ref_images.ref_image_0": [
+        "14",
+        0
+      ],
+      "ref_images.ref_image_1": [
+        "13",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "_meta": {
+      "title": "MiniMax H3 参考转视频",
+      "cnr_id": "comfy-core",
+      "ver": "0.30.0"
+    }
+  },
+  "17": {
+    "inputs": {
+      "value": 10
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "本段秒数（脚本填）",
+      "cnr_id": "comfy-core",
+      "ver": "0.30.0"
+    }
+  },
+  "26": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "K采样器选择",
+      "cnr_id": "comfy-core",
+      "ver": "0.30.0"
+    }
+  },
+  "27": {
+    "inputs": {
+      "model": [
+        "40",
+        0
+      ],
+      "conditioning": [
+        "16",
+        0
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "基本引导器",
+      "cnr_id": "comfy-core",
+      "ver": "0.30.0"
+    }
+  },
+  "28": {
+    "inputs": {
+      "scheduler": "beta",
+      "steps": 8,
+      "denoise": 1,
+      "model": [
+        "40",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "基本调度器",
+      "cnr_id": "comfy-core",
+      "ver": "0.30.0"
+    }
+  },
+  "29": {
+    "inputs": {
+      "extra_steps": 1,
+      "start_at_sigma": 0.7,
+      "end_at_sigma": 0,
+      "spacing": "cosine",
+      "sigmas": [
+        "28",
+        0
+      ]
+    },
+    "class_type": "H3SigmaRefiner",
+    "_meta": {
+      "title": "H3 Sigma Refiner",
+      "aux_id": "yichengup/ComfyUI-YCNodes-MiniMax-H3",
+      "ver": "146207295c1d2bd6b64a6552484cb6ed8be1c9ef"
+    }
+  },
+  "30": {
+    "inputs": {
+      "noise_seed": 1062875305957498
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "随机噪波（seed 脚本填）",
+      "cnr_id": "comfy-core",
+      "ver": "0.30.0"
+    }
+  },
+  "36": {
+    "inputs": {
+      "step": 6,
+      "sigmas": [
+        "29",
+        0
+      ]
+    },
+    "class_type": "SplitSigmas",
+    "_meta": {
+      "title": "分离Sigma",
+      "cnr_id": "comfy-core",
+      "ver": "0.33.0"
+    }
+  },
+  "37": {
+    "inputs": {
+      "noise": [
+        "30",
+        0
+      ],
+      "guider": [
+        "27",
+        0
+      ],
+      "sampler": [
+        "26",
+        0
+      ],
+      "sigmas": [
+        "36",
+        0
+      ],
+      "latent_image": [
+        "16",
+        1
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "自定义采样器（高级）",
+      "cnr_id": "comfy-core",
+      "ver": "0.30.0"
+    }
+  },
+  "40": {
+    "inputs": {
+      "max_resolution": 1024,
+      "jpeg_quality": 80,
+      "suppress_default_preview": true,
+      "preview_frames": [
+        "12",
+        1
+      ],
+      "preview_fps": 12,
+      "tiny_vae": "taeh3.safetensors",
+      "model": [
+        "93",
+        0
+      ]
+    },
+    "class_type": "ModelPreviewOverrideKJ",
+    "_meta": {
+      "title": "Model Preview Override",
+      "cnr_id": "comfyui-kjnodes",
+      "ver": "6ab7e8130e449ed2c0037589bcf84146ceb7fc9c"
+    }
+  },
+  "45": {
+    "inputs": {
+      "av_latent": [
+        "37",
+        1
+      ]
+    },
+    "class_type": "LTXVSeparateAVLatent",
+    "_meta": {
+      "title": "分离 AV 潜空间",
+      "cnr_id": "comfy-core",
+      "ver": "0.33.0"
+    }
+  },
+  "47": {
+    "inputs": {
+      "video_latent": [
+        "103",
+        0
+      ],
+      "audio_latent": [
+        "2008",
+        0
+      ]
+    },
+    "class_type": "LTXVConcatAVLatent",
+    "_meta": {
+      "title": "拼接 AV 潜空间",
+      "cnr_id": "comfy-core",
+      "ver": "0.33.0"
+    }
+  },
+  "53": {
+    "inputs": {
+      "noise": [
+        "30",
+        0
+      ],
+      "guider": [
+        "100",
+        0
+      ],
+      "sampler": [
+        "26",
+        0
+      ],
+      "sigmas": [
+        "81",
+        1
+      ],
+      "latent_image": [
+        "47",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "自定义采样器（高级）",
+      "cnr_id": "comfy-core",
+      "ver": "0.30.0"
+    }
+  },
+  "54": {
+    "inputs": {
+      "samples": [
+        "53",
+        0
+      ],
+      "vae": [
+        "6",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE解码",
+      "cnr_id": "comfy-core",
+      "ver": "0.30.0"
+    }
+  },
+  "55": {
+    "inputs": {
+      "fps": 24,
+      "bit_depth": 8,
+      "color_space": "sRGB",
+      "chroma_subsampling": "auto",
+      "codec": "none",
+      "images": [
+        "101",
+        0
+      ],
+      "audio": [
+        "57",
+        0
+      ]
+    },
+    "class_type": "CreateVideo",
+    "_meta": {
+      "title": "创建视频",
+      "cnr_id": "comfy-core",
+      "ver": "0.30.0"
+    }
+  },
+  "57": {
+    "inputs": {
+      "samples": [
+        "53",
+        0
+      ],
+      "vae": [
+        "8",
+        0
+      ]
+    },
+    "class_type": "VAEDecodeAudio",
+    "_meta": {
+      "title": "VAE解码（音频）",
+      "cnr_id": "comfy-core",
+      "ver": "0.30.0"
+    }
+  },
+  "65": {
+    "inputs": {
+      "value": "REPLACE_PROMPT"
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "提示词（脚本填）",
+      "cnr_id": "comfy-core",
+      "ver": "0.33.1"
+    }
+  },
+  "72": {
+    "inputs": {
+      "filename_prefix": "MV/seg",
+      "format": "auto",
+      "format.codec": "auto",
+      "codec": "auto",
+      "video": [
+        "55",
+        0
+      ]
+    },
+    "class_type": "SaveVideo",
+    "_meta": {
+      "title": "保存分段",
+      "cnr_id": "comfy-core",
+      "ver": "0.30.0"
+    }
+  },
+  "75": {
+    "inputs": {
+      "unet_name": "H3\\Cobijada_H3_Hybrid_Uncensored_pruned_hybrid_int8_convrot_pruned.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "UNet加载器",
+      "cnr_id": "comfy-core",
+      "ver": "0.30.0"
+    }
+  },
+  "79": {
+    "inputs": {
+      "model": [
+        "83",
+        0
+      ],
+      "conditioning": [
+        "16",
+        0
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "基本引导器",
+      "cnr_id": "comfy-core",
+      "ver": "0.30.0"
+    }
+  },
+  "80": {
+    "inputs": {
+      "scheduler": "beta",
+      "steps": 8,
+      "denoise": 1,
+      "model": [
+        "83",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "基本调度器",
+      "cnr_id": "comfy-core",
+      "ver": "0.30.0"
+    }
+  },
+  "81": {
+    "inputs": {
+      "step": 4,
+      "sigmas": [
+        "82",
+        0
+      ]
+    },
+    "class_type": "SplitSigmas",
+    "_meta": {
+      "title": "分离Sigma",
+      "cnr_id": "comfy-core",
+      "ver": "0.33.0"
+    }
+  },
+  "82": {
+    "inputs": {
+      "extra_steps": 1,
+      "start_at_sigma": 0.7,
+      "end_at_sigma": 0,
+      "spacing": "cosine",
+      "sigmas": [
+        "80",
+        0
+      ]
+    },
+    "class_type": "H3SigmaRefiner",
+    "_meta": {
+      "title": "H3 Sigma Refiner",
+      "aux_id": "yichengup/ComfyUI-YCNodes-MiniMax-H3",
+      "ver": "146207295c1d2bd6b64a6552484cb6ed8be1c9ef"
+    }
+  },
+  "83": {
+    "inputs": {
+      "max_resolution": 1024,
+      "jpeg_quality": 80,
+      "suppress_default_preview": true,
+      "preview_frames": [
+        "12",
+        1
+      ],
+      "preview_fps": 12,
+      "tiny_vae": "taeh3.safetensors",
+      "model": [
+        "96",
+        0
+      ]
+    },
+    "class_type": "ModelPreviewOverrideKJ",
+    "_meta": {
+      "title": "Model Preview Override",
+      "cnr_id": "comfyui-kjnodes",
+      "ver": "6ab7e8130e449ed2c0037589bcf84146ceb7fc9c"
+    }
+  },
+  "89": {
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3MemoryEfficientSageAttentionPatch",
+    "_meta": {
+      "title": "MiniMax H3 Mem Eff Sage Attention Patch",
+      "cnr_id": "comfyui-kjnodes",
+      "ver": "6ab7e8130e449ed2c0037589bcf84146ceb7fc9c"
+    }
+  },
+  "90": {
+    "inputs": {
+      "head_chunks": 4,
+      "model": [
+        "89",
+        0
+      ]
+    },
+    "class_type": "MiniMaxLowVRAMAttention",
+    "_meta": {
+      "title": "MiniMax H3 Low VRAM Attention",
+      "cnr_id": "comfyui-kjnodes",
+      "ver": "6ab7e8130e449ed2c0037589bcf84146ceb7fc9c"
+    }
+  },
+  "91": {
+    "inputs": {
+      "lora_name": "H3\\dmad_minimax_h3_4step_full_critic_comfyui.safetensors",
+      "strength_model": 0.75,
+      "model": [
+        "90",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoRA加载器（仅模型）",
+      "cnr_id": "comfy-core",
+      "ver": "0.31.0"
+    }
+  },
+  "92": {
+    "inputs": {
+      "shift_video": 12,
+      "shift_audio": 3,
+      "model": [
+        "91",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3SigmaShift",
+    "_meta": {
+      "title": "MiniMax H3 Sigma Shift",
+      "cnr_id": "comfy-core",
+      "ver": "0.31.0"
+    }
+  },
+  "93": {
+    "inputs": {
+      "attention": "comfy kitchen attention",
+      "model": [
+        "92",
+        0
+      ]
+    },
+    "class_type": "ModelAttentionBackend",
+    "_meta": {
+      "title": "模型注意力后端",
+      "cnr_id": "comfy-core",
+      "ver": "0.31.0"
+    }
+  },
+  "94": {
+    "inputs": {
+      "lora_name": "H3\\kj_minimax_h3_fl2v_lightx2v_turbo_4step_v0.1_comfy.safetensors",
+      "strength_model": 0.75,
+      "model": [
+        "75",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoRA加载器（仅模型）",
+      "cnr_id": "comfy-core",
+      "ver": "0.31.0"
+    }
+  },
+  "95": {
+    "inputs": {
+      "shift_video": 12,
+      "shift_audio": 3,
+      "model": [
+        "97",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3SigmaShift",
+    "_meta": {
+      "title": "MiniMax H3 Sigma Shift",
+      "cnr_id": "comfy-core",
+      "ver": "0.31.0"
+    }
+  },
+  "96": {
+    "inputs": {
+      "attention": "comfy kitchen attention",
+      "model": [
+        "95",
+        0
+      ]
+    },
+    "class_type": "ModelAttentionBackend",
+    "_meta": {
+      "title": "模型注意力后端",
+      "cnr_id": "comfy-core",
+      "ver": "0.31.0"
+    }
+  },
+  "97": {
+    "inputs": {
+      "head_chunks": 4,
+      "model": [
+        "94",
+        0
+      ]
+    },
+    "class_type": "MiniMaxLowVRAMAttention",
+    "_meta": {
+      "title": "MiniMax H3 Low VRAM Attention",
+      "cnr_id": "comfyui-kjnodes",
+      "ver": "6ab7e8130e449ed2c0037589bcf84146ceb7fc9c"
+    }
+  },
+  "100": {
+    "inputs": {
+      "anything": [
+        "79",
+        0
+      ]
+    },
+    "class_type": "easy cleanGpuUsed",
+    "_meta": {
+      "title": "清理显存占用",
+      "cnr_id": "comfyui-easy-use",
+      "ver": "595e0738a9e3f8d0d9c4d875461b2d2c9e7559c7"
+    }
+  },
+  "101": {
+    "inputs": {
+      "anything": [
+        "54",
+        0
+      ]
+    },
+    "class_type": "easy cleanGpuUsed",
+    "_meta": {
+      "title": "清理显存占用",
+      "cnr_id": "comfyui-easy-use",
+      "ver": "595e0738a9e3f8d0d9c4d875461b2d2c9e7559c7"
+    }
+  },
+  "103": {
+    "inputs": {
+      "model_name": "minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors",
+      "mode": "scale by multiplier",
+      "mode.scale": 1.2,
+      "align": 32,
+      "enable_temporal_chunking": true,
+      "force_unload": "cuda",
+      "device": "cuda",
+      "precision": "fp16",
+      "latent": [
+        "45",
+        0
+      ]
+    },
+    "class_type": "MinimaxH3LatentUpscaler3D",
+    "_meta": {
+      "title": "Minimax H3 Latent Upscaler (3D)",
+      "aux_id": "LBH-123-AI/Comfyui_Minimax_h3_latent_Upscaler",
+      "ver": "6a4b191e8af583b7c097f564690325f91d18c2e2"
+    }
+  },
+  "2004": {
+    "inputs": {
+      "audio": "REPLACE_song.mp3"
+    },
+    "class_type": "LoadAudio",
+    "_meta": {
+      "title": "整首歌（脚本填）"
+    }
+  },
+  "2005": {
+    "inputs": {
+      "start_index": 0,
+      "duration": [
+        "2009",
+        0
+      ],
+      "audio": [
+        "2004",
+        0
+      ]
+    },
+    "class_type": "TrimAudioDuration",
+    "_meta": {
+      "title": "本段音频窗（脚本填）"
+    }
+  },
+  "2006": {
+    "inputs": {
+      "audio": [
+        "2005",
+        0
+      ],
+      "audio_vae": [
+        "8",
+        0
+      ]
+    },
+    "class_type": "LTXVAudioVAEEncode",
+    "_meta": {
+      "title": "源音频 → Audio Latent"
+    }
+  },
+  "2007": {
+    "inputs": {
+      "value": 0,
+      "width": 64,
+      "height": 64
+    },
+    "class_type": "SolidMask",
+    "_meta": {
+      "title": "SolidMask = 0（保留源音频）"
+    }
+  },
+  "2008": {
+    "inputs": {
+      "samples": [
+        "2006",
+        0
+      ],
+      "mask": [
+        "2007",
+        0
+      ]
+    },
+    "class_type": "SetLatentNoiseMask",
+    "_meta": {
+      "title": "给 Audio Latent 加保留 Mask"
+    }
+  },
+  "2009": {
+    "inputs": {
+      "value": 10
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "本段秒数（脚本填）"
+    }
+  }
+}

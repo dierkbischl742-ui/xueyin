@@ -5,10 +5,12 @@
 | 节点 | 独立仓库（推荐用它安装） | 类名 | 分类 | 注册表 ID |
 | --- | --- | --- | --- | --- |
 | 人体彩绘 · Studio | [ComfyUI-BodyPaintStudio](https://github.com/dierkbischl742-ui/ComfyUI-BodyPaintStudio) | `BodyPaintStudio` | `提示词/人体彩绘` | `comfyui-bodypaintstudio` |
-| 中国风人体彩绘 | [ComfyUI-GuofengBodyPaint](https://github.com/dierkbischl742-ui/ComfyUI-GuofengBodyPaint) | `GuofengBodyPaint` | `提示词/中国风人体彩绘` | `comfyui-guofeng-bodypaint` |
+| 中国风人体彩绘 † | [ComfyUI-GuofengBodyPaint](https://github.com/dierkbischl742-ui/ComfyUI-GuofengBodyPaint) | `GuofengBodyPaint` | `提示词/中国风人体彩绘` | `comfyui-guofeng-bodypaint` |
 | 国风人体彩绘 · Studio | [ComfyUI-GuofengBodyPaintStudio](https://github.com/dierkbischl742-ui/ComfyUI-GuofengBodyPaintStudio) | `GuofengBodyPaintStudio` | `提示词/国风人体彩绘` | 待发布 |
 
-> 本仓库是**源码合集**：三个节点分别放在 `BodyPaintStudio/`、`GuofengBodyPaint/`、`GuofengBodyPaintStudio/` 子目录，内容与上面的独立仓库一致。
+† 该节点的子目录已从合集移出，独立仓库与注册表包仍然可用。
+
+> 本仓库是**源码合集**：节点放在 `BodyPaintStudio/`、`GuofengBodyPaint/`、`GuofengBodyPaintStudio/` 子目录，内容与上面的独立仓库一致。
 > 要装进 ComfyUI，请用独立仓库（根目录即包），或把子目录手动拷进 `custom_nodes/`——ComfyUI 不会加载包内子目录的 `__init__.py`。
 
 ---
@@ -102,3 +104,19 @@ python tests/test_studio.py           # GuofengBodyPaintStudio：14 项断言
 ## 五、许可
 
 三个节点均为 MIT 授权（各自目录内附 `LICENSE` 或随仓库根授权）。
+
+---
+
+## 六、附：技能包（不是节点）
+
+### comfyui-mv-maker —— 一键 MV 制作
+
+- 仓库：https://github.com/dierkbischl742-ui/comfyui-mv-maker
+- 本合集内路径：`comfyui-mv-maker/`
+- 内容：`SKILL.md`（技能定义）+ `scripts/mv_build.py`（切段/提交/轮询/拼接，81KB）+ `scripts/mv_audio.py`（人声分离与音轨合并）+ 7 支实测 MV 工作流（`mv_*.json`）+ `assets/` 模板与词典 + `references/` 四份文档
+- 管线：MiniMax H3 Ref2VA + SelfLift Avatar 两段式采样，每段帧数 17n+5（默认 243 帧 = 10.125s，24fps），自动切窗、断点续跑、末段补静音、成片合回整首歌
+- 用法（技能加载后）：
+  ```powershell
+  python -u mv_build.py oneshot --song 歌.mp3 --image 定妆.png --name 我的MV --out "G:\我的MV"
+  ```
+- 注意：它不是 ComfyUI 自定义节点，没有 `__init__.py` / `NODE_CLASS_MAPPINGS`，**不能**放进 `custom_nodes/`，也不发布到 Registry；它是给 Agent 用的技能包（`SKILL.md` + 脚本 + 工作流资产）。

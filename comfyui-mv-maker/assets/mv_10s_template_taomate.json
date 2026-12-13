@@ -1,0 +1,253 @@
+{
+  "1": {
+    "inputs": {
+      "unet_name": "H3\\minimax_h3_hybrid_fl2va_ref2va_b25-49-int8_r.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": { "title": "H3 Hybrid Int8" }
+  },
+  "2": {
+    "inputs": {
+      "lora_name": "H3\\TaoMate-HD-preview-comfy.safetensors",
+      "strength_model": 1,
+      "model": ["1", 0]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": { "title": "TaoMate HD Preview LoRA" }
+  },
+  "3": {
+    "inputs": {
+      "attention": "comfy kitchen attention",
+      "model": ["2", 0]
+    },
+    "class_type": "ModelAttentionBackend",
+    "_meta": { "title": "Attention: Comfy Kitchen" }
+  },
+  "4": {
+    "inputs": {
+      "clip_name": "H3\\qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+      "type": "minimax",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": { "title": "MiniMax H3 Text Encoder" }
+  },
+  "5": {
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": { "title": "Video VAE" }
+  },
+  "6": {
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": { "title": "Audio VAE" }
+  },
+  "7": {
+    "inputs": {
+      "image": "REPLACE_ref_image.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": { "title": "数字人参考图（脚本自动填）" }
+  },
+  "8": {
+    "inputs": {
+      "prompt": "Use <Picture 1> as the identity, hairstyle, clothing and background reference. A single continuous medium close-up of the same woman speaking directly to camera. Subtle natural head movement, blinking and micro-expressions, stable face and costume, accurate lip sync driven by the provided source audio. Keep the camera mostly static. No cuts, no split screen, no text, no subtitles, no overlays, no extra people.",
+      "width": ["22", 0],
+      "height": ["22", 1],
+      "length": ["26", 1],
+      "ref_image_size": "max",
+      "clip": ["4", 0],
+      "vae": ["5", 0],
+      "audio_vae": ["6", 0],
+      "ref_images.ref_image_0": ["7", 0]
+    },
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "_meta": { "title": "参考图 → H3 条件 / AV Latent" }
+  },
+  "9": {
+    "inputs": {
+      "audio": "REPLACE_song.mp3"
+    },
+    "class_type": "LoadAudio",
+    "_meta": { "title": "数字人源音频（脚本自动填）" }
+  },
+  "10": {
+    "inputs": {
+      "start_index": 0,
+      "duration": ["25", 0],
+      "audio": ["9", 0]
+    },
+    "class_type": "TrimAudioDuration",
+    "_meta": { "title": "音频截取（本段窗口）" }
+  },
+  "11": {
+    "inputs": {
+      "audio": ["10", 0],
+      "audio_vae": ["6", 0]
+    },
+    "class_type": "LTXVAudioVAEEncode",
+    "_meta": { "title": "源音频 → Audio Latent" }
+  },
+  "12": {
+    "inputs": {
+      "value": 0,
+      "width": 64,
+      "height": 64
+    },
+    "class_type": "SolidMask",
+    "_meta": { "title": "SolidMask = 0（保留源音频）" }
+  },
+  "13": {
+    "inputs": {
+      "samples": ["11", 0],
+      "mask": ["12", 0]
+    },
+    "class_type": "SetLatentNoiseMask",
+    "_meta": { "title": "给 Audio Latent 加保留 Mask" }
+  },
+  "14": {
+    "inputs": {
+      "video_latent": ["8", 1],
+      "audio_latent": ["13", 0]
+    },
+    "class_type": "LTXVConcatAVLatent",
+    "_meta": { "title": "拼接 Video + Audio Latent" }
+  },
+  "15": {
+    "inputs": {
+      "conditioning": ["8", 0]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": { "title": "负条件（cfg=1.0）" }
+  },
+  "16": {
+    "inputs": {
+      "seed": 666,
+      "steps": 3,
+      "cfg": 1,
+      "low_scale": 0.625,
+      "debug": false,
+      "model": ["29", 0],
+      "positive": ["8", 0],
+      "negative": ["15", 0],
+      "latent": ["14", 0]
+    },
+    "class_type": "TaoMateHDProgressiveSampler",
+    "_meta": { "title": "TaoMate HD 数字人采样器" }
+  },
+  "17": {
+    "inputs": {
+      "av_latent": ["16", 0]
+    },
+    "class_type": "LTXVSeparateAVLatent",
+    "_meta": { "title": "拆分 AV Latent" }
+  },
+  "18": {
+    "inputs": {
+      "samples": ["17", 0],
+      "vae": ["5", 0]
+    },
+    "class_type": "VAEDecode",
+    "_meta": { "title": "视频解码" }
+  },
+  "19": {
+    "inputs": {
+      "samples": ["17", 1],
+      "vae": ["6", 0]
+    },
+    "class_type": "VAEDecodeAudio",
+    "_meta": { "title": "音频解码（校验用）" }
+  },
+  "20": {
+    "inputs": {
+      "fps": 24,
+      "bit_depth": "auto",
+      "color_space": "sRGB",
+      "chroma_subsampling": "auto",
+      "codec": "none",
+      "images": ["18", 0],
+      "audio": ["10", 0]
+    },
+    "class_type": "CreateVideo",
+    "_meta": { "title": "合成视频 + 本段音频" }
+  },
+  "21": {
+    "inputs": {
+      "filename_prefix": "MV/seg",
+      "format": "auto",
+      "format.codec": "auto",
+      "codec": "auto",
+      "video": ["40", 0]
+    },
+    "class_type": "SaveVideo",
+    "_meta": { "title": "保存分段" }
+  },
+  "22": {
+    "inputs": {
+      "aspect_ratio": "4:3 (Standard)",
+      "megapixels": 1,
+      "multiple": 32
+    },
+    "class_type": "ResolutionSelector",
+    "_meta": { "title": "分辨率选择器" }
+  },
+  "25": {
+    "inputs": {
+      "value": 10
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": { "title": "本段秒数" }
+  },
+  "26": {
+    "inputs": {
+      "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17",
+      "values.a": ["25", 0]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": { "title": "秒 → 帧（吸附 17k+5）" }
+  },
+  "29": {
+    "inputs": {
+      "max_resolution": 1024,
+      "jpeg_quality": 80,
+      "suppress_default_preview": true,
+      "preview_frames": ["26", 1],
+      "preview_fps": 12,
+      "tiny_vae": "none",
+      "model": ["30", 0]
+    },
+    "class_type": "ModelPreviewOverrideKJ",
+    "_meta": { "title": "Model Preview Override" }
+  },
+  "30": {
+    "inputs": {
+      "selection": "sol-attn",
+      "selection.tau": 1.3,
+      "start_percent": 0.2,
+      "end_percent": 1,
+      "dense_blocks": "",
+      "min_tokens": 12288,
+      "extra_tokens": 256,
+      "sink_conditioning": "exact_kv_and_rows",
+      "verbose": false,
+      "model": ["3", 0]
+    },
+    "class_type": "BlockSparseAttention",
+    "_meta": { "title": "模型稀疏注意力（SOL 加速）" }
+  },
+  "40": {
+    "inputs": {
+      "empty_cache": true,
+      "gc_collect": true,
+      "unload_all_models": true,
+      "any_input": ["20", 0]
+    },
+    "class_type": "VRAM_Debug",
+    "_meta": { "title": "每段结束清理显存（KJNodes）" }
+  }
+}

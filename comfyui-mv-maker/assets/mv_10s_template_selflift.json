@@ -1,0 +1,508 @@
+{
+  "34": {
+    "inputs": {
+      "audio": "REPLACE_song.mp3"
+    },
+    "class_type": "LoadAudio",
+    "_meta": {
+      "title": "整首歌（脚本自动填）",
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0"
+    }
+  },
+  "36": {
+    "inputs": {
+      "image": "REPLACE_ref_image.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "数字人参考图（脚本自动填）",
+      "cnr_id": "comfy-core",
+      "ver": "0.30.0"
+    }
+  },
+  "38": {
+    "inputs": {
+      "audio": [
+        "85",
+        0
+      ],
+      "audio_vae": [
+        "52",
+        0
+      ]
+    },
+    "class_type": "LTXVAudioVAEEncode",
+    "_meta": {
+      "title": "LTXV音频VAE编码",
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0"
+    }
+  },
+  "39": {
+    "inputs": {
+      "samples": [
+        "38",
+        0
+      ],
+      "mask": [
+        "40",
+        0
+      ]
+    },
+    "class_type": "SetLatentNoiseMask",
+    "_meta": {
+      "title": "设置Latent噪波遮罩",
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0"
+    }
+  },
+  "40": {
+    "inputs": {
+      "value": 0,
+      "width": 64,
+      "height": 64
+    },
+    "class_type": "SolidMask",
+    "_meta": {
+      "title": "纯块遮罩",
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0"
+    }
+  },
+  "41": {
+    "inputs": {
+      "av_latent": [
+        "42",
+        1
+      ]
+    },
+    "class_type": "LTXVSeparateAVLatent",
+    "_meta": {
+      "title": "分离 AV 潜空间",
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0"
+    }
+  },
+  "42": {
+    "inputs": {
+      "prompt": "subject_definitions:\n<Subject 1> is the woman whose identity, facial features, hairstyle, makeup, jewelry, and costume come from <Picture 1>: an elegant East Asian woman in her early 30s with glossy shoulder-length black waves, warm brown eyes, softly defined brows, deep red lipstick, ornate gold-and-pearl drop earrings, and a fitted sleeveless red satin qipao with gold floral jacquard and a high mandarin collar. Her face, identity, and body proportions must remain consistent.\n<Subject 2> is the physical retro Hong Kong cabaret stage environment from <Picture 2>, excluding its original magenta-violet color grade: a central performance stage, shimmering sequin curtains, warm ceiling fixtures, gold-and-black architectural trim, surrounding neon signage, hazy air, and softly lit audience seating in the distance.\n<Subject 3> is exclusively the color-and-lighting treatment from <Picture 3>: a bright, airy, high-key palette of pale aqua, seafoam green, cool sky blue, warm ivory, sunlit cream, and soft coral skin tones; a large soft sunlight-like key light, gentle cyan fill, lifted low-contrast shadows, glossy specular highlights, delicate bloom, and luminous atmospheric haze. It supplies color and light only, never subject matter.\n\nsummary:\n[reference generation] The target is a 10-second, 9:16 vertical, live-action single-take music performance. <Subject 1> performs on the stage of <Subject 2>, singing intimately into a vintage microphone. Her expression shifts naturally between wistful melancholy and quiet relief. The stage and her skin are treated with the color-and-light qualities of <Subject 3>, while the camera maintains a low-angle, waist-up close composition and completes one slow arc around her. There are no cuts, no visible lyrics, and no subtitles.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - her facial identity, wavy black hair, deep red lipstick, ornate earrings, and red-and-gold qipao remain consistent throughout the shot.\n<Subject 2> (appears in [Shot 1]): fully_preserved - the central stage, sequin curtain, neon-lit proscenium, warm practical fixtures, dark seating area, and hazy nightclub structure are retained.\n<Subject 3> (appears in [Shot 1]): attribute_transfer - only its color palette, exposure, key-and-fill relationship, highlight texture, shadow softness, bloom, and atmospheric luminosity are transferred to the target scene; no person, clothing, hat, water, rocks, gesture, pose, framing, or action from <Picture 3> is used.\n\ndetailed_description:\nThe target video is realistic live-action with a cinematic 1980s Hong Kong cabaret setting, rendered exclusively with the color-and-light treatment of <Subject 3>. The palette combines pale aqua, seafoam green, cool sky blue, warm ivory, sunlit cream, and soft coral highlights. A large soft sunlight-like key falls from the upper left, cool cyan fill shapes the opposite side, shadows remain gently lifted and low in contrast, and glossy specular highlights shimmer across skin, satin, chrome, and sequins. Gentle highlight bloom and luminous haze create an airy, sunlit photographic quality inside the cabaret. The image is composed in a 9:16 vertical frame. There is exactly one continuous 10-second shot with no cuts, dissolves, zoom, or camera shake.\n\n[Shot 1] A low-angle, waist-up medium close-up frames <Subject 1> at center stage inside <Subject 2>. Her face, expressive brown eyes, glossy black waves, ornate earrings, red lipstick, and red-gold qipao match <Picture 1>. The sequin curtain sparkles behind her in cool aqua, seafoam, and warm cream light, while the surrounding neon signage casts soft cyan and pale-gold reflections. A slim vintage chrome microphone on a stand rises from the lower foreground, its head just below her lips. Her posture is poised and intimate, with one hand resting lightly on the microphone stand and the other relaxed near her waist.\n\nAt the beginning, her gaze is distant and wistful. Her brows are slightly drawn, and her eyes glisten as if she is recalling a painful memory. Her expression conveys restrained melancholy rather than overt crying. She closes her eyes briefly, lets out a soft breath, and relaxes her shoulders.\n\nThe camera performs an Arc Shot with small amplitude at slow speed around her, moving approximately 30 degrees from camera-left toward camera-right while preserving the low upward angle and waist-up framing. The movement reveals subtle parallax between her face, the microphone, and the sparkling stage curtain. As the camera continues, the tension in her brow gradually releases. She opens her eyes with a quieter, more accepting gaze, and the faintest trace of a smile forms at the corners of her lips. Her expression shifts from sorrow toward emotional relief and quiet release, without becoming broadly joyful.\n\n<Subject 1> (S1) sings in a warm, breathy female middle register using a slow wordless vocal line of sustained vowels and soft consonant sounds, with restrained vibrato and intimate dynamics; no intelligible words are formed. Her lips, jaw, breathing, and facial micro-expressions remain physically synchronized with the vocal. A sparse diegetic jazz accompaniment of brushed drums, upright bass, and muted electric guitar is heard from the stage. Near the end, her relief softens again into bittersweet recollection; she leans subtly closer to the microphone, sustains the final phrase, and lowers her gaze as the camera completes the arc. The emotional transitions remain subtle and continuous, with no abrupt expression changes. Her identity, costume, microphone position, stage layout, and low-angle composition remain stable through the final frame.\n\nUse <Picture 3> only as a color-and-light reference. Do not include the woman, hat, blue top, reaching hand, water splash, rocks, coastline, pose, camera angle, or composition from <Picture 3>. No lyrics, captions, subtitles, watermarks, or added titles appear at any time.\n\noverall_soundscape:\nLow audience murmurs and occasional glass clinks rise from the dark seating area beneath the performance. A faint electrical hum comes from the stage lights, while the microphone stand clicks softly under her fingers and the sequin curtain shifts with a delicate fabric rustle.\n\nnon_diegetic_music:\nN/A",
+      "width": [
+        "61",
+        0
+      ],
+      "height": [
+        "61",
+        1
+      ],
+      "length": [
+        "71",
+        1
+      ],
+      "ref_image_size": "max",
+      "clip": [
+        "54",
+        0
+      ],
+      "vae": [
+        "53",
+        0
+      ],
+      "audio_vae": [
+        "52",
+        0
+      ],
+      "ref_images.ref_image_0": [
+        "36",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "_meta": {
+      "title": "MiniMax H3 参考转视频",
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0"
+    }
+  },
+  "43": {
+    "inputs": {
+      "video_latent": [
+        "41",
+        0
+      ],
+      "audio_latent": [
+        "39",
+        0
+      ]
+    },
+    "class_type": "LTXVConcatAVLatent",
+    "_meta": {
+      "title": "拼接 AV 潜空间",
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0"
+    }
+  },
+  "50": {
+    "inputs": {
+      "sampler_name": "euler"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "K采样器选择",
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0"
+    }
+  },
+  "51": {
+    "inputs": {
+      "scheduler": "simple",
+      "steps": 8,
+      "denoise": 1,
+      "model": [
+        "62",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "调度器（steps 由脚本按 proj.steps 填）",
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0"
+    }
+  },
+  "52": {
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "加载VAE",
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0"
+    }
+  },
+  "53": {
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "加载VAE",
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0"
+    }
+  },
+  "54": {
+    "inputs": {
+      "clip_name": "H3\\qwen3vl_32b_minimax_h3_ultra_uncensored_heretic_int8_convrot.safetensors",
+      "type": "minimax",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "加载CLIP",
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0"
+    }
+  },
+  "55": {
+    "inputs": {
+      "unet_name": "H3\\minimax_h3_hybrid_fl2va_ref2va_b25-49-int8_r.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "UNet加载器",
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0"
+    }
+  },
+  "56": {
+    "inputs": {
+      "lora_name": "H3\\dmad_minimax_h3_4step_full_critic_comfyui.safetensors",
+      "strength_model": 1,
+      "model": [
+        "55",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoRA加载器（仅模型）",
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0"
+    }
+  },
+  "57": {
+    "inputs": {
+      "attention": "comfy kitchen attention",
+      "model": [
+        "56",
+        0
+      ]
+    },
+    "class_type": "ModelAttentionBackend",
+    "_meta": {
+      "title": "模型注意力后端",
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0"
+    }
+  },
+  "58": {
+    "inputs": {
+      "chunks": 2,
+      "seq_threshold": 4096,
+      "model": [
+        "57",
+        0
+      ]
+    },
+    "class_type": "MiniMaxChunkFeedForward",
+    "_meta": {
+      "title": "MiniMax H3 Chunk FeedForward",
+      "cnr_id": "comfyui-kjnodes",
+      "ver": "d3cfe21625e5170126ce06fbfcfe1d88108688c3"
+    }
+  },
+  "61": {
+    "inputs": {
+      "aspect_ratio": "9:16 (Portrait Widescreen)",
+      "megapixels": 1.0,
+      "multiple": 32
+    },
+    "class_type": "ResolutionSelector",
+    "_meta": {
+      "title": "分辨率选择器（aspect/megapixels 由脚本填）",
+      "cnr_id": "comfy-core",
+      "ver": "0.30.0"
+    }
+  },
+  "62": {
+    "inputs": {
+      "max_resolution": 1024,
+      "jpeg_quality": 80,
+      "suppress_default_preview": true,
+      "preview_frames": [
+        "71",
+        1
+      ],
+      "preview_fps": 12,
+      "tiny_vae": "taeh3.safetensors",
+      "model": [
+        "99",
+        0
+      ]
+    },
+    "class_type": "ModelPreviewOverrideKJ",
+    "_meta": {
+      "title": "Model Preview Override",
+      "cnr_id": "comfyui-kjnodes",
+      "ver": "d3cfe21625e5170126ce06fbfcfe1d88108688c3"
+    }
+  },
+  "63": {
+    "inputs": {
+      "av_latent": [
+        "96",
+        0
+      ]
+    },
+    "class_type": "LTXVSeparateAVLatent",
+    "_meta": {
+      "title": "分离 AV 潜空间",
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0"
+    }
+  },
+  "64": {
+    "inputs": {
+      "samples": [
+        "63",
+        0
+      ],
+      "vae": [
+        "53",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE解码",
+      "cnr_id": "comfy-core",
+      "ver": "0.35.0"
+    }
+  },
+  "65": {
+    "inputs": {
+      "loop_count": 0,
+      "filename_prefix": "MV/seg",
+      "format": "video/h264-mp4",
+      "pix_fmt": "yuv420p",
+      "crf": 12,
+      "save_metadata": true,
+      "trim_to_audio": false,
+      "pingpong": false,
+      "save_output": true,
+      "images": [
+        "200",
+        0
+      ],
+      "audio": [
+        "85",
+        0
+      ],
+      "frame_rate": 24
+    },
+    "class_type": "VHS_VideoCombine",
+    "_meta": {
+      "title": "保存分段（VHS VideoCombine）",
+      "cnr_id": "comfyui-videohelpersuite",
+      "ver": "1.7.9"
+    }
+  },
+  "71": {
+    "inputs": {
+      "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17",
+      "values.a": [
+        "201",
+        0
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "秒 → 帧（17n+5）",
+      "cnr_id": "comfy-core",
+      "ver": "0.33.0"
+    }
+  },
+  "77": {
+    "inputs": {
+      "conditioning": [
+        "42",
+        0
+      ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "条件零化",
+      "cnr_id": "comfy-core",
+      "ver": "0.34.0"
+    }
+  },
+  "85": {
+    "inputs": {
+      "start_index": 0,
+      "duration": 29,
+      "audio": [
+        "34",
+        0
+      ]
+    },
+    "class_type": "TrimAudioDuration",
+    "_meta": {
+      "title": "修剪音频时长",
+      "cnr_id": "comfy-core",
+      "ver": "0.34.0"
+    }
+  },
+  "96": {
+    "inputs": {
+      "seed": 9999,
+      "cfg": 1,
+      "transition_step": 5,
+      "lowres_scale": 0.5,
+      "rho": 0,
+      "w_min": 0.5,
+      "w_max": 1,
+      "upscaler_model": "minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors",
+      "highres_tiling": true,
+      "tiling_mode": "manual",
+      "tiling_tiles": 4,
+      "tiling_axis": "auto",
+      "highres_tiling_mode": "spatial",
+      "highres_token_chunk": 4096,
+      "highres_weight_cache_gb": 4,
+      "low_res_model": [
+        "62",
+        0
+      ],
+      "positive": [
+        "42",
+        0
+      ],
+      "negative": [
+        "77",
+        0
+      ],
+      "vae": [
+        "53",
+        0
+      ],
+      "latent_image": [
+        "43",
+        0
+      ],
+      "sampler": [
+        "50",
+        0
+      ],
+      "sigmas": [
+        "51",
+        0
+      ]
+    },
+    "class_type": "SelfLiftAvatarH3Sampler",
+    "_meta": {
+      "title": "SelfLift Avatar 采样器（8步两段式 + tiling）",
+      "cnr_id": "selflift-avatar",
+      "ver": "8fec8cafd1a778d34fa45704db9f8e88c0992ae3"
+    }
+  },
+  "99": {
+    "inputs": {
+      "selection": "sol-attn",
+      "selection.tau": 1.3,
+      "start_percent": 0.2,
+      "end_percent": 1,
+      "dense_blocks": "",
+      "min_tokens": 12288,
+      "extra_tokens": 256,
+      "sink_conditioning": "exact_kv_and_rows",
+      "verbose": false,
+      "model": [
+        "58",
+        0
+      ]
+    },
+    "class_type": "BlockSparseAttention",
+    "_meta": {
+      "title": "模型稀疏注意力",
+      "cnr_id": "comfy-core",
+      "ver": "0.43.0"
+    }
+  },
+  "201": {
+    "inputs": {
+      "value": 10
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "本段秒数（脚本填）"
+    }
+  },
+  "200": {
+    "inputs": {
+      "empty_cache": true,
+      "gc_collect": true,
+      "unload_all_models": true,
+      "any_input": [
+        "64",
+        0
+      ]
+    },
+    "class_type": "VRAM_Debug",
+    "_meta": {
+      "title": "每段结束清理显存（KJNodes）"
+    }
+  }
+}

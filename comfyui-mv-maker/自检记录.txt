@@ -1,0 +1,135 @@
+一键 MV 技能（comfyui-mv-maker）自检记录
+生成时间：2026-12-08
+环境：Windows · ComfyUI 0.47.3 · Python 3.13.6（ComfyUI 自带解释器）
+      GPU: RTX 5070 Ti 16GB · 端口 127.0.0.1:7188 · ffmpeg: G:\ffmpeg\ffmpeg.exe
+
+一、静态检查
+  [OK] python -m py_compile scripts/mv_build.py 通过（无语法错误）
+  [OK] assets/mv_10s_template.json 可被 json 解析，节点 id 与脚本常量一致
+  [OK] assets/mv_qwen_prompt_template.json 字段与服务器 /object_info 完全对齐：
+       节点 31 QwenTE_ImageInfer  模板缺少的必填 = []，模板多出的键 = []
+       节点 32 QwenTE_ModelLoader 同上
+       节点 34 QwenTE_SkillLoader 同上
+       节点 28 PreviewAny / 节点 7 LoadImage 同上
+       服务器上确实存在 Qwen-VL\Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q8_0.gguf
+       与 Qwen-VL\mmproj-Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-BF16.gguf
+
+二、环境体检（doctor）
+  [OK] ComfyUI 在线；核心节点齐全（含 ModelAttentionBackend / BlockSparseAttention /
+       MiniMaxH3ReferenceToVideo / TaoMateHDProgressiveSampler / VRAM_Debug / ModelPreviewOverrideKJ）
+  [OK] 5 个必需模型全部在服务器清单里
+  [OK] ffmpeg / ffprobe 就位
+  [OK] 歌曲与参考图路径可读
+
+三、切段与帧数（离线，用真实 173.24s 歌曲）
+  [OK] 每段 10s → 渲染 243 帧（吸附 17k+5）/ 成片 240 帧
+  [OK] 173.24s → 17 段 10s + 尾段借 5s 窗（out_ss=1.76s / out_t=3.24s / 78 帧）
+  [OK] build 产出的 workflows/seg01.json 关键字段正确：
+       prompt=镜头库第 1 条、length←26.1、trim.start_index=0.0、dur=10.0、
+       seed=666、steps=3、cfg=1.0、SaveVideo.video←40.any_output（清理节点挂着）、
+       BlockSparseAttention selection=sol-attn tau=1.3
+
+四、真实渲染（单段，调 ComfyUI）
+  [OK] 第 01 段入队 prompt_id=cafa5874-5019-4f6c-80bd-d559098a44dd
+  [OK] 耗时 144.1 秒（含排队，243 帧 / ref_image_size=max / 4:3 1MP）
+  [OK] 产物 raw/segments seg01 = 243 帧 / 10.125s
+  [OK] VRAM_Debug 报告：空闲 9,178,526,136 → 15,423,422,716 字节（≈8.5GB → 14.4GB，正常回收）
+
+五、裁切与拼接（真实素材）
+  [OK] normalize_segment(seg01, ss=0, t=10.0) → 240 帧 / 10.000s（= out_frames_for(10.0)）
+  [OK] assemble 两段（10s + 5s）→ 成片 15.00s，verify 通过：
+       第01段 期望 240 / 实际 240 OK
+       第02段 期望 120 / 实际 120 OK
+       成片   期望 360 / 实际 360 OK
+  [OK] 说明「每段 10 秒 = 240 帧」是跑完会打印校验结果的硬指标，不是口头承诺
+
+六、一键模式
+  [OK] oneshot --dry-run：切段 + 镜头库自动写提示词 + 生成 18 段工作流，不入队、不渲染
+  [OK] prompts --mode qwen --only 1 --force：调用工作流自带 Qwen3.5-VL 9B 看图，
+       产出 704 字 H3 Ref2VA 六段式提示词（subject_definitions / summary /
+       retention_analysis / detailed_description / overall_soundscape / non_diegetic_music），
+       已写回 mv.json 的 segments[0].prompt，prompt_source=qwen
+  [OK] 连不上 ComfyUI 时 run 给出明确提示并返回码 2（不再抛 traceback）
+
+七、第二轮：改用用户新版工作流（`..._SOL加速__1_.json`）后的复检
+  [OK] 差异核对：节点 8 的 prompt 由「接 QwenTE 输出」改为一条固定英文句；
+       Qwen 链路（28 PreviewAny / 31 ImageInfer / 32 ModelLoader / 33+34 SkillLoader）已移除；
+       其余节点（1–27、29、30）与旧版完全一致
+  [OK] assets/mv_10s_template.json 节点 8 的 prompt 默认值已逐字同步为那条英文句
+  [OK] 新增参数 --prompt-style {auto,fixed} 与 --prompt-lang {en,zh}；
+       默认 en + auto = 英文骨架，每段换镜头，末段自动收束
+  [OK] 英文骨架结构正确（身份锚点 + 镜头句 + 表演句 + 光位环境句 + 稳定锁 + 机位 + 负面约束），
+       单段 687 字符；--prompt-style fixed 全片逐字照抄工作流原句（已对比输出确认）
+  [OK] 真实渲染（英文骨架第 1 段）prompt_id=cd2866f9-0db7-489d-a8db-6004a26fe3b3
+       耗时 128.0 秒（含排队，243 帧 / ref_image_size=max / 4:3 1MP）
+       raw 243 帧 / 10.125s → normalize 240 帧 / 10.000s
+       显存 9,144,937,912 → 15,423,388,924 字节（正常回收）
+  [OK] prompts --mode auto --prompt-lang zh 中文四要素输出正常
+  [--] qwen 模式保留为「可选扩展」：服务器仍装 comfyUI-llama-TE 时可用（第一轮已验证跑通），
+       但新版工作流本身已不含该链路，默认不依赖它
+
+八、第三轮：每段帧数改为 17n+5 + 末段补静音 / 合成裁尾
+  [OK] frames_for() 输出恒满足 frames % 17 == 5（243=17×14+5、294=17×17+5、124=17×7+5）
+  [OK] 切段网格改为「按帧走」：段长 = frames/24，段 i 音频窗 = 前面各段段长之和
+       → 成片时间轴与音频窗同源，段数再多也不漂移
+  [OK] 173.24s 歌 → 17 段 = 16×243 + 1×294；末段窗口超出歌曲 1.010s（segments[].padded = 1.01）
+  [OK] 尾料 < 5.17s 并入前一段（合并上限 362 帧），合并后仍 17n+5，不再产生 0.x 秒碎片段
+  [OK] 补静音：ensure_padded_audio() 用 ffmpeg -af apad=whole_dur 生成
+       reference-bgm-tokyo-drifter__pad_to_174.250s.wav（ffprobe 实测 174.250s = Σ段长）；
+       run 与 build 都自动使用；导出工作流 seg17 的 LoadAudio 已指向该文件
+  [OK] 真实渲染末段 prompt_id=252754fe-c2e6-424f-a109-b6f671e59d4f
+       耗时 160.1 秒，渲染 294 帧 / 12.250s（17×17+5）；显存 10.1GB → 14.35GB 回收
+  [OK] 合成裁尾：normalize_segment(out_t=11.25) → 270 帧 / 11.250s
+       （裁掉 24 帧 = 补静音那部分）
+  [OK] assemble 端到端（243 帧 + 294 帧两段素材）：
+       第01段 243 → 243 OK；第02段 294 → 270 OK（裁尾 24 帧）；成片 513 帧 / 21.38s OK
+  [OK] verify 逐段打印「渲染 N 帧（17×k+m）→ 成片期望/实际」，不在网格会标 ⚠
+  [OK] 文档同步：SKILL.md / workflow-spec / troubleshooting#10 / 使用说明 / mv.example.json / openai.yaml
+
+十、第四轮：加入人声分离 + 最后合并
+  [OK] 新增 scripts/mv_audio.py（separate / mix / check）+ assets/mv_separate_template.json
+       （LoadAudio → AudioSeparation → AudioMerge×2 → SaveAudioAdvanced×2）
+  [OK] mv_build.py 新增 `separate` 子命令与 `oneshot --separate`；
+       渲染 LoadAudio 改用 vocal_audio，成片音轨改用 mix_audio（缺省回退原曲）
+  [OK] 真机分离（236s 歌，GPU AudioSeparation）：6.7 秒，
+       prompt_id=08ef0299-07f2-496c-8a97-08aae9e265c9
+       vocals 236.000s / inst 236.000s / mix 236.000s（时长零偏差）
+  [OK] check 实测（volumedetect）：
+       原曲 峰值 -2.7dB 平均 -17.9dB
+       人声 峰值 -5.0dB 平均 -20.5dB
+       伴奏 峰值 -3.3dB 平均 -21.7dB
+       合并 峰值 -2.7dB 平均 -17.9dB  ← 与原曲完全一致，说明「分离+合并」没有丢电平
+  [OK] build 验证：项目带 vocal_audio 时，导出工作流的 LoadAudio 指向
+       `<歌名>_vocals__pad_to_237.125s.wav`（补静音也基于人声）
+  [OK] 节点依赖齐备：AudioSeparation（audio-separation-nodes-comfyui）、
+       AudioMerge（comfy_extras）、SaveAudioAdvanced 均在本机可用
+  [--] 未用分离音轨重渲整片（本轮只验证分离/合并链路本身）
+
+十二、第五轮：工作流换成 Selflift数字人.json（用户 2026-12-09）
+  [OK] 差异核对（vs 旧 TaoMate 流）：采样器 → SelfLiftAvatarH3Sampler（两段式：低分前缀 +
+       抬分辨率 + 高分 tiling）；LoRA → dmad_minimax_h3_4step_full_critic；CLIP →
+       qwen3vl_32b_..._ultra_uncensored_heretic；新增 MiniMaxChunkFeedForward / KSamplerSelect /
+       BasicScheduler(steps 8) / ConditioningZeroOut(77)；保存 → VHS_VideoCombine；
+       预览 tiny_vae → taeh3；上采样 → minimax_h3_latent_upscaler_3d_conv_v1_bf16
+  [OK] 模板改造：71 表达式去掉尾部 `+24`（保持 17n+5）；71.values.a 改接新增 201 PrimitiveFloat；
+       新增 200 VRAM_Debug 串在 VAEDecode→VHS.images；删除 69/72/73/84/100；
+       补 65.frame_rate=24；旧模板备份为 mv_10s_template_taomate.json
+  [OK] 依赖核查：SelfLiftAvatarH3Sampler / MiniMaxChunkFeedForward / VHS_VideoCombine /
+       SoundFlow(已删) 等节点状态已查；7 个模型（UNET/LoRA/CLIP/2×VAE/taeh3/upscaler）全部在位
+  [OK] 入队 400 定位：`Required input is missing: frame_rate`（VHS_VideoCombine）；
+       同时给 submit() 补上 400 时打印服务器返回体（node_errors 指明具体 input）
+  [OK] 真机单段（243 帧）：640.6 秒，输出 243 帧 / 10.125s / 832×1504 / h264+aac / 20.3MB；
+       显存 6.79GB → 15.44GB（VRAM_Debug 正常回收）；表达式/步数/frame_rate 回读一致
+  [--] 未跑整片：新流单段约 10.7 分钟，13 段 ≈ 2.3 小时、23 段 ≈ 4 小时，单段已验证链路
+  [--] 新流构图偏紧：提示词写 full shot 也可能收成半身，需点名 head to toe / feet visible
+  [--] 旧流（TaoMate 3 步，单段约 2 分钟）已备份模板，回退需同时改回脚本节点常量
+
+十三、未覆盖 / 需注意
+  [--] 未跑整片 17 段（验证目的：管线与帧数，非产能）；整片耗时按 128–160s/段 估算 ≈ 40 分钟
+  [--] qwen 生成的提示词会出现「唇部配合演唱」这类描述，属官方六段式常见写法；
+       若发现脸部被画坏，删掉该句或改用默认英文骨架
+  [--] 16GB 卡跑 243 帧 + ref_image_size=max 属紧配置：OOM 时先降 megapixels 到 0.7，
+       再改 ref_image_size=match，最后 low_scale=0.5；不要降 steps（3 是蒸馏值）
+  [--] 旧版 mv.json（240 帧时代）不能直接复用：段长/帧数语义已变，建议重新 init
+
+
