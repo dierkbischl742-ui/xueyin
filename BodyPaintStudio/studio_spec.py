@@ -43,7 +43,7 @@ except ImportError:  # 独立测试
         detail_phrase,
     )
 
-STYLE_ORDER = list(STYLES.keys())          # 55 种风格，保持 paint_data 里的分组顺序
+STYLE_ORDER = list(STYLES.keys())          # 35 种风格，保持 paint_data 里的分组顺序
 STYLE_LABELS = [STYLES[k]["zh"] for k in STYLE_ORDER]
 
 # ---------------------------------------------------------------------------

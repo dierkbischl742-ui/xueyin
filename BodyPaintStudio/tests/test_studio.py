@@ -54,7 +54,7 @@ class SchemaTest(unittest.TestCase):
             self.assertIn("彩绘种类-%s" % region, S.FIELDS)
 
     def test_style_catalog_size(self):
-        self.assertEqual(len(S.STYLE_ORDER), 55)
+        self.assertEqual(len(S.STYLE_ORDER), 35)
         self.assertEqual(len(S.STYLE_LABELS), len(set(S.STYLE_LABELS)))
 
     def test_web_spec_matches_python(self):
