@@ -11,6 +11,7 @@ generate(values) -> (正向提示词, 彩绘片段, 负向提示词, 参数说�
 """
 
 import random
+from collections import OrderedDict
 
 try:
     from . import guofeng_studio_data as D
@@ -58,6 +59,10 @@ DEFAULT_SELECTION = {
     "国风身段": D.UNSET,
     "手势": D.UNSET,
     "道具": "无",
+    "健身姿势": D.UNSET,
+    "体操姿势": D.UNSET,
+    "一字马姿势": D.UNSET,
+    "融合姿势": D.UNSET,
     "场景类型": "国风室内",
     "国风室内": D.UNSET,
     "国风室外": D.UNSET,
@@ -121,6 +126,141 @@ for _region in ("背部", "肩部", "左手臂", "腰侧"):
 
 _SKIP = (None, "", D.UNSET, D.CUSTOM, "无", "跟随预设")
 _MOTIF_RANDOM = D.RANDOM_PATTERN
+FRAME_POOL = [k for k, (text, _) in D.FRAMES.items() if text]
+
+# ---------------------------------------------------------------------------
+# 「随机」的抽取值来源（每个下拉都能被随机，随机结果由 seed 决定）
+# ---------------------------------------------------------------------------
+GENERIC_RANDOM = OrderedDict([
+    ("国风流派", D.SCHOOLS),
+    ("摄影风格", D.PHOTO_STYLES),
+    ("配色", D.PALETTES),
+    ("技法", D.TECHNIQUES),
+    ("面积", D.SIZES),
+    ("排布", D.LAYOUTS),
+    ("人物", D.SUBJECTS),
+    ("人种", D.ETHNICITY),
+    ("年龄", D.AGE_RANGES),
+    ("身材", D.BODY_TYPES),
+    ("肤色", D.SKIN_TONES),
+    ("视角", D.VIEWS),
+    ("表情", D.EXPRESSIONS),
+    ("笔画气质", D.TONES),
+    ("发式", D.HAIRSTYLES),
+    ("发饰", D.HAIR_ORNAMENTS),
+    ("妆容", D.MAKEUPS),
+    ("眼妆", D.EYE_MAKEUPS),
+    ("唇色", D.LIP_COLORS),
+    ("视线方向", D.GAZE),
+    ("情绪姿态", D.EMOTION_STANCE),
+    ("身体轴线", D.BODY_AXIS),
+    ("服饰", D.WARDROBE),
+    ("鞋类", D.SHOES),
+    ("胸罩", D.BRAS),
+    ("内裤", D.PANTS),
+    ("配饰", D.ACCESSORIES),
+    ("衣料", D.FABRICS),
+    ("穿衣状态", D.WEAR_STATES),
+    ("姿势", D.POSES),
+    ("国风身段", D.GUOFENG_POSES),
+    ("手势", D.HAND_POSES),
+    ("道具", D.PROPS),
+    ("健身姿势", D.POSES_FITNESS),
+    ("体操姿势", D.POSES_GYMNASTICS),
+    ("一字马姿势", D.POSES_SPLIT),
+    ("国风室内", D.GUOFENG_INDOOR),
+    ("国风室外", D.GUOFENG_OUTDOOR),
+    ("国风半室外", D.GUOFENG_SEMI),
+    ("现代室内", D.MODERN_INDOOR),
+    ("现代室外", D.MODERN_OUTDOOR),
+    ("时间", D.TIMES),
+    ("季节", D.SEASONS),
+    ("天气", D.WEATHERS),
+    ("环境元素", D.ENV_ELEMENTS),
+    ("前景遮挡", D.FOREGROUNDS),
+    ("背景处理", D.BACKGROUNDS),
+    ("氛围感觉", D.MOODS),
+    ("氛围辅", D.MOODS),
+    ("影像质感", D.IMAGE_TEXTURES),
+    ("光线氛围", D.LIGHT_MOODS),
+    ("色温", D.WHITE_BALANCE),
+    ("打光", D.CAMERA_LIGHTS),
+    ("画面对比", D.CONTRASTS),
+    ("颗粒质感", D.GRAINS),
+    ("情趣场景", D.SENSUAL_SCENES),
+    ("情趣氛围", D.SENSUAL_MOODS),
+    ("情趣光线", D.SENSUAL_LIGHTS),
+    ("情趣强度", D.SENSUAL_LEVELS),
+    ("情趣道具", D.SENSUAL_PROPS),
+    ("私密感", D.PRIVACY),
+    ("布料氛围", D.FABRIC_FEELS),
+    ("载体", D.CARRIERS),
+    ("构图", D.COMPOSITIONS),
+    ("留白", D.WHITESPACE),
+    ("金饰", D.GOLD),
+    ("文字", D.TEXTS),
+    ("机位", D.CAMERA_ANGLES),
+    ("角度", D.ANGLES),
+    ("镜头", D.LENSES),
+    ("关节处理", D.JOINTS),
+])
+
+# 只有中文标签、没有英文片段字段（随机只影响「参数说明」与面板显示）
+LABEL_ONLY_POOLS = OrderedDict([
+    ("覆盖形式", ["分部位", "面部重点", "上半身", "全身"]),
+    ("出图类型", ["彩绘", "写真"]),
+])
+
+# 控制型下拉：随机时从这些取值里抽
+CONTROL_POOLS = OrderedDict([
+    ("生成模式", ["自动随机部位", "逐部位手选"]),
+    ("场景类型", ["国风室内", "国风室外", "国风半室外", "现代室内", "现代室外"]),
+    ("情趣开关", ["关闭", "开启"]),
+    ("艺术向保护", ["开启", "关闭"]),
+    ("画质词", ["开启", "关闭"]),
+    ("合规确认", ["已确认成年授权"]),
+])
+
+
+def _pool_from_map(mapping):
+    """可抽的标签：去掉「不指定 / 随机」与英文为空的（如「无」）。"""
+    out = []
+    for key, value in mapping.items():
+        if key in (D.UNSET, D.RANDOM, D.CUSTOM):
+            continue
+        if isinstance(value, str) and not value.strip():
+            continue
+        out.append(key)
+    return out
+
+
+def _resolve_random(merged, rng, notes):
+    """把每个字段上的「随机」解析成具体取值（seed 决定，可复现）。"""
+    for field, mapping in GENERIC_RANDOM.items():
+        if merged.get(field) != D.RANDOM:
+            continue
+        pool = _pool_from_map(mapping)
+        if not pool:
+            continue
+        pick = rng.choice(pool)
+        merged[field] = pick
+        notes[field] = pick
+    for field, pool in LABEL_ONLY_POOLS.items():
+        if merged.get(field) != D.RANDOM:
+            continue
+        pick = rng.choice(pool)
+        merged[field] = pick
+        notes[field] = pick
+    for field, pool in CONTROL_POOLS.items():
+        if merged.get(field) != D.RANDOM:
+            continue
+        pick = rng.choice(pool)
+        merged[field] = pick
+        notes[field] = pick
+    if merged.get("构图尺寸") == D.RANDOM:
+        pick = rng.choice(FRAME_POOL)
+        merged["构图尺寸"] = pick
+        notes["构图尺寸"] = pick
 
 
 def _has_cjk(text):
@@ -238,9 +378,19 @@ def generate(values):
     values = dict(DEFAULT_SELECTION, **(values or {}))
     seed = int(values.get("seed") or values.get("种子") or 0)
     rng = random.Random(seed)
+    notes = {}
+
+    # 「模板」也可以随机：从内置方案里抽一个（不抽「自定义」）
+    if values.get("模板") == D.RANDOM:
+        pool = [k for k in D.PRESETS if k != D.CUSTOM]
+        values["模板"] = rng.choice(pool)
+        notes["模板"] = values["模板"]
 
     preset_name, merged, extra, preset_note = _preset_merge(values)
-    notes = {}
+    # 记下哪些字段是「随机」（后面判断随机出来的次要场景组用）
+    was_random = {f for f, v in merged.items() if v == D.RANDOM}
+    # 其余所有「随机」项在这里一次性落成具体取值（同 seed 同结果）
+    _resolve_random(merged, rng, notes)
 
     def pick(field, mapping):
         return _pick(mapping, merged.get(field, D.UNSET), rng, notes, field)
@@ -291,12 +441,22 @@ def generate(values):
     pose_parts = [
         D.POSES.get(merged.get("姿势", D.UNSET), ""),
         D.GUOFENG_POSES.get(merged.get("国风身段", D.UNSET), ""),
+        D.POSES_FITNESS.get(merged.get("健身姿势", D.UNSET), ""),
+        D.POSES_GYMNASTICS.get(merged.get("体操姿势", D.UNSET), ""),
+        D.POSES_SPLIT.get(merged.get("一字马姿势", D.UNSET), ""),
         D.HAND_POSES.get(merged.get("手势", D.UNSET), ""),
         D.PROPS.get(merged.get("道具", D.UNSET), ""),
         D.GAZE.get(merged.get("视线方向", D.UNSET), ""),
         D.EMOTION_STANCE.get(merged.get("情绪姿态", D.UNSET), ""),
         D.BODY_AXIS.get(merged.get("身体轴线", D.UNSET), ""),
     ]
+
+    # 姿势库与国风身段是两套语汇，同选容易打架
+    stance_note = ""
+    if merged.get("国风身段") not in _SKIP and any(
+            merged.get(f) not in _SKIP for f in ("健身姿势", "体操姿势", "一字马姿势", "融合姿势")):
+        stance_note = ("提示：「国风身段」是古装身法，「健身 / 体操 / 一字马 / 融合」是现代体式，"
+                       "同时选会让姿态互相拉锯；建议只留一类。")
 
     # ---- 场景（国风 / 现代 各自独立，互不吞并）----
     scene_map = {
@@ -307,6 +467,15 @@ def generate(values):
         "现代室外": D.MODERN_OUTDOOR,
     }
     scene_parts, scene_detail, scene_notes = [], [], []
+    # 「场景类型」定到某一组时，把随机出来的其它组丢掉，避免室内外混场景；
+    # 用户手选的组（不是随机来的）照旧保留，并在参数说明里提示冲突。
+    SCENE_GROUPS = ("国风室内", "国风室外", "国风半室外", "现代室内", "现代室外")
+    scene_type_label = merged.get("场景类型", D.UNSET)
+    if scene_type_label in SCENE_GROUPS:
+        for group in SCENE_GROUPS:
+            if group != scene_type_label and group in was_random:
+                merged[group] = D.UNSET
+                notes.pop(group, None)
     for field, mapping in scene_map.items():
         text, label = picked(field, mapping)
         if text:
@@ -358,23 +527,65 @@ def generate(values):
     sensual_on = merged.get("情趣开关", "关闭") == "开启"
     sensual_parts, sensual_labels = [], []
     if sensual_on:
-        # 成人向数据隔离在独立模块：开关关闭时根本不导入
-        try:
-            from . import adult_sensual_data as A
-        except ImportError:  # 脱离包上下文（离线测试 / 直接运行）
-            import adult_sensual_data as A
-        for field, mapping in (("情趣场景", A.SENSUAL_SCENES),
-                               ("情趣氛围", A.SENSUAL_MOODS),
-                               ("情趣光线", A.SENSUAL_LIGHTS)):
+        # 开关随机落到「开启」、或地点留在「不指定」时，按 seed 补一个具体地点
+        if merged.get("情趣场景") in _SKIP:
+            pick = rng.choice(_pool_from_map(D.SENSUAL_SCENES))
+            merged["情趣场景"] = pick
+            notes["情趣场景"] = pick
+        for field, mapping in (("情趣场景", D.SENSUAL_SCENES),
+                               ("情趣氛围", D.SENSUAL_MOODS),
+                               ("情趣光线", D.SENSUAL_LIGHTS)):
             text, label = picked(field, mapping)
             if text:
                 sensual_parts.append(text)
                 sensual_labels.append(label)
         level = merged.get("情趣强度", "中等")
-        sensual_parts.append(A.SENSUAL_LEVELS.get(level, ""))
-        sensual_parts.append(A.PRIVACY.get(merged.get("私密感", D.UNSET), ""))
-        sensual_parts.append(A.FABRIC_FEELS.get(merged.get("布料氛围", D.UNSET), ""))
-        sensual_parts.append(A.SENSUAL_PROPS.get(merged.get("情趣道具", "无"), ""))
+        sensual_parts.append(D.SENSUAL_LEVELS.get(level, ""))
+        sensual_parts.append(D.PRIVACY.get(merged.get("私密感", D.UNSET), ""))
+        sensual_parts.append(D.FABRIC_FEELS.get(merged.get("布料氛围", D.UNSET), ""))
+        sensual_parts.append(D.SENSUAL_PROPS.get(merged.get("情趣道具", "无"), ""))
+
+    # ---- 融合姿势（体式 × 插入方式）：插入方式只在情趣开启时拼上 ----
+    fusion_note = ""
+    fusion_label = merged.get("融合姿势", D.UNSET)
+    if fusion_label == D.RANDOM:
+        fusion_label = rng.choice(list(D.POSES_FUSION))
+        merged["融合姿势"] = fusion_label
+        notes["融合姿势"] = fusion_label
+    if fusion_label not in _SKIP:
+        pose_en, act_en = D.POSES_FUSION.get(fusion_label, ("", ""))
+        if sensual_on:
+            pose_parts.append("%s, %s" % (pose_en, act_en))
+        else:
+            pose_parts.append(pose_en)
+            fusion_note = ("提示：「融合姿势」的后半段（插入方式）只在「情趣开关=开启」时拼进提示词；"
+                           "当前只用体式「%s」。" % fusion_label.split("·")[0])
+
+    # ---- 出图类型：彩绘 / 写真（两者完全隔离，写真不带任何彩绘内容）----
+    photo_mode = merged.get("出图类型", "彩绘") == "写真"
+    ignored_labels = []
+    if photo_mode:
+        # 先把被隔离掉的彩绘项记下来（参数说明里给用户看）
+        for field in D.PHOTO_IGNORED_FIELDS:
+            value = merged.get(field)
+            if isinstance(value, int) or value in _SKIP or value is None:
+                continue
+            ignored_labels.append("%s=%s" % (field, value))
+        for region in D.REGION_NAMES:
+            value = merged.get(REGION_FIELD % region)
+            if value in ("关闭", "", None):
+                continue
+            ignored_labels.append("彩绘种类-%s=%s" % (region, value))
+        # 再把彩绘相关下拉全部静音：后面的彩绘构建自然产出空片段
+        for field in ("面积", "排布", "配色", "技法", "构图", "留白", "金饰", "文字",
+                      "国风题材", "道教图式", "瑞兽灵禽", "植物仙草", "暗八仙",
+                      "仙境典故", "衣冠纹样"):
+            merged[field] = D.UNSET
+        merged["发光效果"] = "关闭"
+        merged["覆盖形式"] = "分部位"
+        merged["生成模式"] = "逐部位手选"
+        for region in D.REGION_NAMES:
+            merged[REGION_FIELD % region] = "关闭"
 
     # ---- 彩绘（部位 × 图案 + 题材层）----
     fragment_parts, paint_detail, paint_notes = _resolve_paint(values, merged, rng, notes)
@@ -404,6 +615,7 @@ def generate(values):
                 continue
             label = rng.choice(pool)
             notes[field] = label
+        merged[field] = label
         phrase, note = mapping.get(label, ("", ""))
         theme_parts.append(phrase)
         if note:
@@ -426,16 +638,23 @@ def generate(values):
     ]
 
     extra_text = (values.get("附加描述") or "").strip()
-    quality = D.QUALITY_TAIL if merged.get("画质词", "开启") == "开启" else ""
+    quality_on = merged.get("画质词", "开启") == "开启"
+    if photo_mode:
+        quality = D.PHOTO_QUALITY_TAIL if quality_on else ""
+        head = ["photograph of a real person, clean bare skin, natural complexion"]
+    else:
+        quality = D.QUALITY_TAIL if quality_on else ""
+        head = [
+            carrier,
+            "body painting, adult model, painted directly on bare skin",
+            school,
+            "a living body as the canvas",
+        ]
 
-    # ---- 拼装 ----
-    fragment = _clean(fragment_parts)
-    positive = _clean([
-        carrier,
-        "body painting, adult model, painted directly on bare skin",
-        school,
+    # ---- 拼装（写真模式：彩绘片段留空，只有彩绘模式才带图案）----
+    fragment = "" if photo_mode else _clean(fragment_parts)
+    positive = _clean(head + [
         photo_style,
-        "a living body as the canvas",
     ] + person_parts + [
         "",
     ] + wardrobe_parts + [
@@ -451,22 +670,25 @@ def generate(values):
     ] + fragment_parts + motif_tail + theme_parts + [
         "",
     ] + compose_parts + [
-        extra,
+        extra if not photo_mode else "",
         extra_text,
         quality,
     ])
 
     # ---- 负向 ----
-    negative_parts = [D.NEGATIVE_BASE]
-    blocked = D.NEGATIVE_BY_CARRIER.get(merged.get("载体"))
-    if blocked:
-        negative_parts.append(blocked)
-    if merged.get("文字") == "不生成文字":
-        negative_parts.append("text, letters, calligraphy, signature, watermark")
-    if merged.get("金饰") == "不点金":
-        negative_parts.append("gold, metallic sheen, glitter")
+    if photo_mode:
+        negative_parts = [D.PHOTO_NEGATIVE_BASE]
+    else:
+        negative_parts = [D.NEGATIVE_BASE]
+        blocked = D.NEGATIVE_BY_CARRIER.get(merged.get("载体"))
+        if blocked:
+            negative_parts.append(blocked)
+        if merged.get("文字") == "不生成文字":
+            negative_parts.append("text, letters, calligraphy, signature, watermark")
+        if merged.get("金饰") == "不点金":
+            negative_parts.append("gold, metallic sheen, glitter")
     if sensual_on:
-        negative_parts.append(A.NEGATIVE_SENSUAL_GUARD)
+        negative_parts.append(D.NEGATIVE_SENSUAL_GUARD)
         negative_parts.append("ugly anatomy, extra limbs, cropped hands")
     elif merged.get("艺术向保护", "开启") == "开启":
         negative_parts.append(D.NEGATIVE_ART_GUARD)
@@ -476,21 +698,37 @@ def generate(values):
     lines = ["【国风人体彩绘 · Studio】方案：%s" % preset_name]
     if preset_note:
         lines.append("方案要点：%s" % preset_note)
-    lines.append("流派：%s｜载体：%s｜生成模式：%s" % (
-        school_label if school_label not in _SKIP else "未指定",
-        merged.get("载体", D.UNSET),
-        merged.get("生成模式", "自动随机部位")))
-    lines.append("部位 × 图案：%s" % ("；".join(paint_detail) if paint_detail else "未指定"))
-    if paint_notes:
-        lines.extend(paint_notes)
-    if theme_parts:
-        lines.append("题材层：%s" % " / ".join(
-            merged.get(f) for f in ("国风题材", "道教图式", "瑞兽灵禽", "植物仙草",
-                                    "暗八仙", "仙境典故", "衣冠纹样")
-            if merged.get(f) not in _SKIP and merged.get(f) is not None))
-    lines.append("配色：%s｜技法：%s｜面积：%s｜排布：%s" % (
-        merged.get("配色", D.UNSET), merged.get("技法", D.UNSET),
-        merged.get("面积", D.UNSET), merged.get("排布", D.UNSET)))
+    if photo_mode:
+        lines.append("出图类型：写真（与彩绘完全隔离）｜摄影风格：%s" % (
+            photo_label if photo_label not in _SKIP else "随机"))
+        lines.append("部位 × 图案：不参与（写真模式，彩绘片段输出留空）")
+        if ignored_labels:
+            lines.append("已隔离的彩绘项：%s" % "，".join(ignored_labels))
+        lines.append(D.PHOTO_MODE_NOTE)
+    else:
+        lines.append("流派：%s｜载体：%s｜生成模式：%s" % (
+            school_label if school_label not in _SKIP else "未指定",
+            merged.get("载体", D.UNSET),
+            merged.get("生成模式", "自动随机部位")))
+        lines.append("部位 × 图案：%s" % ("；".join(paint_detail) if paint_detail else "未指定"))
+        if paint_notes:
+            lines.extend(paint_notes)
+        if theme_parts:
+            lines.append("题材层：%s" % " / ".join(
+                merged.get(f) for f in ("国风题材", "道教图式", "瑞兽灵禽", "植物仙草",
+                                        "暗八仙", "仙境典故", "衣冠纹样")
+                if merged.get(f) not in _SKIP and merged.get(f) is not None))
+        lines.append("配色：%s｜技法：%s｜面积：%s｜排布：%s" % (
+            merged.get("配色", D.UNSET), merged.get("技法", D.UNSET),
+            merged.get("面积", D.UNSET), merged.get("排布", D.UNSET)))
+    pose_labels = [merged.get(f) for f in ("姿势", "国风身段", "健身姿势", "体操姿势",
+                                          "一字马姿势", "融合姿势")
+                   if merged.get(f) not in _SKIP]
+    if pose_labels:
+        lines.append("动作身段：%s" % " / ".join(pose_labels))
+    for extra_note in (stance_note, fusion_note):
+        if extra_note:
+            lines.append(extra_note)
     lines.append("场景：%s" % ("；".join(scene_detail) if scene_detail else "未指定"))
     lines.extend(scene_notes)
     lines.append("氛围感觉：%s%s" % (
@@ -503,13 +741,17 @@ def generate(values):
                      merged.get("情趣强度", "中等"))
     else:
         lines.append("情趣场景（特选）：关闭｜艺术向保护：%s" % merged.get("艺术向保护", "开启"))
+        if merged.get("艺术向保护", "开启") == "关闭":
+            lines.append("提示：情趣场景关闭 + 艺术向保护关闭 → 负向只剩基础词与载体专属词，尺度由你自己控。")
     lines.append("拍摄：%s / %s / %s / %s" % (
         merged.get("光线氛围", D.UNSET), merged.get("镜头", D.UNSET),
         merged.get("色温", D.UNSET), merged.get("机位", D.UNSET)))
     if frame_size:
         lines.append("画幅：%s（建议像素 %s，尺寸节点自行填）" % (frame_label, frame_size))
     lines.append("细节密度：%s/10｜出图类型：%s｜留白：%s" % (
-        merged.get("细节密度", 6), merged.get("出图类型", "彩绘"), merged.get("留白", D.UNSET)))
+        merged.get("细节密度", 6),
+        "写真（隔离彩绘）" if photo_mode else merged.get("出图类型", "彩绘"),
+        "不参与（写真）" if photo_mode else merged.get("留白", D.UNSET)))
     if extra_text and _has_cjk(extra_text):
         lines.append("提示：附加描述含中文，多数模型英文更稳；可改写为英文后再用。")
     if merged.get("合规确认") == "未确认":

@@ -9,11 +9,9 @@ from collections import OrderedDict
 
 try:  # ComfyUI 包内加载
     from . import guofeng_studio_data as D
-    from . import adult_sensual_data as A
     from .builder import DEFAULT_SELECTION
 except ImportError:  # 离线测试 / 直接运行
     import guofeng_studio_data as D
-    import adult_sensual_data as A
     from builder import DEFAULT_SELECTION
 
 GRID_COLUMNS = 4
@@ -100,6 +98,12 @@ _combo("国风身段", _opts([RAND, UNSET], {k: v for k, v in D.GUOFENG_POSES.it
 _combo("手势", _opts([UNSET, RAND], {k: v for k, v in D.HAND_POSES.items() if k != UNSET}))
 _combo("道具", _opts(["无", RAND], {k: v for k, v in D.PROPS.items() if k not in ("无", UNSET)}))
 
+# 四份姿势清单各自单独成一个下拉（都带「不指定 / 随机」）
+_combo("健身姿势", [UNSET] + list(D.POSES_FITNESS))
+_combo("体操姿势", [UNSET] + list(D.POSES_GYMNASTICS))
+_combo("一字马姿势", [UNSET] + list(D.POSES_SPLIT))
+_combo("融合姿势", [UNSET] + list(D.POSES_FUSION))
+
 # ---------------------------------------------------------------------------
 # 五、国风 · 场景 ／ 六、氛围感觉 · MOOD ／ 七、情趣场景 · SENSUAL
 # ---------------------------------------------------------------------------
@@ -128,14 +132,14 @@ _combo("画面对比", _opts([UNSET], {k: v for k, v in D.CONTRASTS.items() if k
 _combo("颗粒质感", _opts([UNSET], {k: v for k, v in D.GRAINS.items() if k != UNSET}))
 
 _combo("情趣开关", ["关闭", "开启"])
-_combo("情趣场景", _opts([UNSET, RAND], {k: v for k, v in A.SENSUAL_SCENES.items()}))
-_combo("情趣氛围", _opts([UNSET, RAND], {k: v for k, v in A.SENSUAL_MOODS.items() if k != UNSET}))
-_combo("情趣光线", _opts([UNSET], {k: v for k, v in A.SENSUAL_LIGHTS.items() if k != UNSET}))
-_combo("情趣强度", list(A.SENSUAL_LEVELS))
-_combo("情趣道具", _opts(["无"], {k: v for k, v in A.SENSUAL_PROPS.items()
+_combo("情趣场景", _opts([UNSET, RAND], {k: v for k, v in D.SENSUAL_SCENES.items()}))
+_combo("情趣氛围", _opts([UNSET, RAND], {k: v for k, v in D.SENSUAL_MOODS.items() if k != UNSET}))
+_combo("情趣光线", _opts([UNSET], {k: v for k, v in D.SENSUAL_LIGHTS.items() if k != UNSET}))
+_combo("情趣强度", list(D.SENSUAL_LEVELS))
+_combo("情趣道具", _opts(["无"], {k: v for k, v in D.SENSUAL_PROPS.items()
                                 if k not in ("无", UNSET)}))
-_combo("私密感", _opts([UNSET], {k: v for k, v in A.PRIVACY.items() if k != UNSET}))
-_combo("布料氛围", _opts([UNSET], {k: v for k, v in A.FABRIC_FEELS.items() if k != UNSET}))
+_combo("私密感", _opts([UNSET], {k: v for k, v in D.PRIVACY.items() if k != UNSET}))
+_combo("布料氛围", _opts([UNSET], {k: v for k, v in D.FABRIC_FEELS.items() if k != UNSET}))
 
 # ---------------------------------------------------------------------------
 # 八、彩绘种类 · BODY / PAINT（16 个部位，每格 4 列）
@@ -186,6 +190,15 @@ _add("附加描述", {"type": "text", "label": "附加描述", "default": ""})
 _add("模板", {"type": "combo", "label": "模板 · 一键方案",
               "options": [D.CUSTOM] + [k for k in D.PRESETS if k != D.CUSTOM]})
 
+# 每个下拉都补一个「随机」：随机结果由 seed 决定，同参数同种子可复现。
+# 彩绘种类已有「随机图案」，不再重复加；数值/文本控件不是选项，不参与。
+for _name, _spec in FIELDS.items():
+    if _spec["type"] != "combo":
+        continue
+    if D.RANDOM in _spec["options"] or D.RANDOM_PATTERN in _spec["options"]:
+        continue
+    _spec["options"].insert(1, D.RANDOM)
+
 # 只给前端面板用的字段（映射到 ComfyUI 为 seed 追加的 control_after_generate）
 FRONTEND_FIELDS = OrderedDict([
     ("种子模式", {
@@ -233,6 +246,7 @@ SECTIONS = [
     ]},
     {"id": "pose", "title": "动作 · 身段", "rows": [
         [("姿势", 1), ("国风身段", 1), ("手势", 1), ("道具", 1)],
+        [("健身姿势", 1), ("体操姿势", 1), ("一字马姿势", 1), ("融合姿势", 1)],
     ]},
     {"id": "scene", "title": "国风 · 场景 SCENE", "rows": [
         [("场景类型", 1), ("国风室内", 1), ("国风室外", 1), ("国风半室外", 1)],

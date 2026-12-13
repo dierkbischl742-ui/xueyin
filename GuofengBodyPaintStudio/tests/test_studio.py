@@ -50,6 +50,28 @@ class SchemaTest(unittest.TestCase):
         self.assertEqual(req["细节密度"][0], "INT")
         self.assertEqual(req["附加描述"][0], "STRING")
 
+    def test_every_combo_has_random(self):
+        """每个下拉都必须有「随机」（彩绘种类用「随机图案」等效）。"""
+        for name, spec in S.FIELDS.items():
+            if spec["type"] != "combo":
+                continue
+            self.assertTrue(D.RANDOM in spec["options"] or D.RANDOM_PATTERN in spec["options"],
+                            "%s 缺少随机选项" % name)
+
+    def test_pose_libraries_complete(self):
+        """四份姿势清单各自独立成表，且下拉里都有「不指定 / 随机」。"""
+        self.assertEqual(len(D.POSES_FITNESS), 35)
+        self.assertEqual(len(D.POSES_GYMNASTICS), 30)
+        self.assertEqual(len(D.POSES_SPLIT), 16)
+        self.assertEqual(len(D.FUSION_POSE_EN), 33)
+        self.assertEqual(len(D.POSES_FUSION), 99)
+        for name, expected in (("健身姿势", 35), ("体操姿势", 30),
+                               ("一字马姿势", 16), ("融合姿势", 99)):
+            options = S.FIELDS[name]["options"]
+            self.assertEqual(options[0], D.UNSET)
+            self.assertEqual(options[1], D.RANDOM)
+            self.assertEqual(len(options), expected + 2)
+
     def test_paint_regions_complete(self):
         self.assertEqual(len(D.REGION_NAMES), 16)
         for region in D.REGION_NAMES:
@@ -124,33 +146,101 @@ class BuilderTest(unittest.TestCase):
         overridden = generate({"模板": "竹林水墨仙子", "国风室外": "梅园"})[0]
         self.assertIn("plum garden", overridden)
 
+    def _all_random_values(self, seed):
+        values = dict(DEFAULT_SELECTION)
+        for name, spec in S.FIELDS.items():
+            if spec["type"] == "combo" and D.RANDOM in spec["options"]:
+                values[name] = D.RANDOM
+        values["seed"] = seed
+        return values
 
+    def test_full_random_is_reproducible(self):
+        values = self._all_random_values(424242)
+        self.assertEqual(generate(values)[0], generate(values)[0])
 
+    def test_full_random_changes_with_seed(self):
+        a = generate(self._all_random_values(1))[0]
+        b = generate(self._all_random_values(2))[0]
+        self.assertNotEqual(a, b)
 
-class AdultIsolationTest(unittest.TestCase):
-    """「情趣场景」档必须隔离在 adult_sensual_data.py 里，默认关闭时不加载、不输出。"""
+    def test_random_switch_resolves_and_guards(self):
+        for seed in range(6):
+            values = self._all_random_values(seed)
+            positive, _, negative, info = generate(values)
+            if "情趣档位" in info:          # 情趣场景开启（参数说明只在开启时写档位）
+                self.assertIn("pornography", negative)
+                self.assertNotIn("lingerie", negative)
+            else:
+                self.assertIn("情趣场景（特选）：关闭", info)
+            self.assertTrue(positive)
 
-    def _forget_adult_module(self):
-        for name in list(sys.modules):
-            if name.endswith("adult_sensual_data"):
-                del sys.modules[name]
+    def test_random_preset_picks_builtin(self):
+        _, _, _, info = generate({"模板": D.RANDOM, "seed": 3})
+        self.assertRegex(info, r"方案：(?!自定义)")
 
-    def test_disabled_by_default_never_imports_adult_module(self):
-        self._forget_adult_module()
-        positive, fragment, negative, info = generate({})
-        loaded = [m for m in sys.modules if m.endswith("adult_sensual_data")]
-        self.assertFalse(loaded, "开关关闭时不应导入成人向数据模块：%s" % loaded)
-        for token in ("velvet daybed", "candlelight as the only source", "silk sleep mask",
-                      "explicit genital detail"):
-            self.assertNotIn(token, positive + fragment + negative)
-        self.assertIn("情趣场景（特选）：关闭", info)
+    def test_pose_library_enters_prompt(self):
+        positive = generate({"健身姿势": "深蹲", "体操姿势": "燕式平衡",
+                             "一字马姿势": "空中一字马"})[0]
+        self.assertIn("barbell back squat", positive)
+        self.assertIn("arabesque", positive)
+        self.assertIn("aerial split", positive)
 
-    def test_enabled_pulls_adult_module(self):
-        positive, _, negative, info = generate({"情趣开关": "开启", "情趣场景": "烛光房间",
-                                                 "情趣氛围": "缱绻旖旎", "情趣道具": "羽毛"})
-        self.assertIn("in a room lit only by candlelight", positive)
-        self.assertIn("explicit genital detail", negative)
-        self.assertIn("情趣场景（特选）", info)
+    def test_fusion_act_gated_by_sensual_switch(self):
+        label = "空中一字马·阴道"
+        off = generate({"融合姿势": label})[0]
+        self.assertIn("aerial split", off)
+        self.assertNotIn("erect penis", off)
+        on = generate({"融合姿势": label, "情趣开关": "开启"})[0]
+        self.assertIn("erect penis", on)
+
+    def test_pose_libraries_random(self):
+        values = {"健身姿势": D.RANDOM, "体操姿势": D.RANDOM,
+                  "一字马姿势": D.RANDOM, "融合姿势": D.RANDOM, "seed": 99}
+        first = generate(values)[0]
+        self.assertEqual(first, generate(values)[0])
+        self.assertIn("随机命中", generate(values)[3])
+
+    def test_photo_mode_is_fully_isolated(self):
+        """写真：正向不出现任何彩绘词，彩绘片段必须为空，负向不带彩绘专属词。"""
+        cases = [
+            {},                                      # 默认（含 4 个随机图案部位）
+            {"载体": "青花人体彩绘", "国风题材": "青花龙纹",
+             "道教图式": "太极阴阳鱼", "配色": "青花蓝", "技法": "细笔勾线"},
+            {"模板": "满背朝元图式"},
+            {"构图": "脊柱中轴对称", "留白": "留白50%", "金饰": "少量金点缀", "文字": "仅印章式小印"},
+        ]
+        for extra in cases:
+            values = dict(extra, 出图类型="写真", seed=7)
+            positive, fragment, negative, info = generate(values)
+            self.assertEqual(fragment, "", "写真模式彩绘片段必须为空：%r" % extra)
+            for word in ("body painting", "painted on", "body art", "cobalt",
+                         "taiji", "peony", "ink wash", "brushwork", "unrolled scroll",
+                         "unpainted skin", "matte gold", "seal mark",
+                         "Azure Dragon", "trigrams", "procession of Taoist deities"):
+                self.assertNotIn(word, positive,
+                                 "写真正向混入彩绘词 %r：%r" % (word, extra))
+            self.assertIn("photograph of a real person", positive)
+            self.assertIn("body paint", negative)          # 反向里反而要压掉彩绘
+            self.assertIn("写真模式", info)
+
+    def test_paint_mode_still_paints(self):
+        values = {"出图类型": "彩绘", "彩绘种类-背部": "青花龙纹", "生成模式": "逐部位手选"}
+        positive, fragment, negative, info = generate(values)
+        self.assertIn("body painting", positive)
+        self.assertIn("painted on the whole back", fragment)
+        self.assertNotIn("body paint,", negative)
+
+    def test_photo_mode_toggle_only_changes_paint(self):
+        """两种出图类型下，人物 / 场景 / 氛围 这些非彩绘项应当一致。"""
+        base = {"人物": "东方成年男性",
+                "国风室外": "竹林深处", "氛围感觉": "禅意空灵"}
+        paint = generate(dict(base, 出图类型="彩绘"))[0]
+        photo = generate(dict(base, 出图类型="写真"))[0]
+        for piece in ("an adult East Asian man",
+                      "deep inside a bamboo grove", "zen ethereal mood"):
+            self.assertIn(piece, paint)
+            self.assertIn(piece, photo)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

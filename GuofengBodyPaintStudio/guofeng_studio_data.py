@@ -755,9 +755,108 @@ GRAINS = OrderedDict([
 ])
 
 # ---------------------------------------------------------------------------
-# 七、情趣场景（特选）—— 已隔离到 adult_sensual_data.py（默认不启用）
-#     仅当节点「情趣开关 = 开启」时 builder 才会惰性导入该模块。
+# 七、情趣场景（特选）：40 条地点 + 氛围 / 光线 / 强度
 # ---------------------------------------------------------------------------
+
+SENSUAL_SCENES = OrderedDict([
+    # 室内 35
+    ("丝绒床榻", "on a velvet daybed draped with smooth fabric"),
+    ("丝绸床单", "on rumpled silk bedsheets"),
+    ("纱帐内", "behind sheer gauze bed curtains"),
+    ("蕾丝床品", "on lace-trimmed bedding"),
+    ("毛皮地毯", "on a thick fur rug"),
+    ("壁炉地毯", "on a rug in front of a burning fireplace"),
+    ("落地镜前", "in front of a tall floor-standing mirror"),
+    ("梳妆台前", "at a dressing table with a lit vanity mirror"),
+    ("浴室浴缸", "in a bathroom soaking tub"),
+    ("淋浴间", "inside a glass shower stall"),
+    ("蒸汽氤氲浴室", "in a steam-filled bathroom"),
+    ("私家更衣室", "in a private dressing room"),
+    ("衣帽间镜面", "in a mirrored walk-in closet"),
+    ("沙发靠背", "over the back of a low velvet sofa"),
+    ("窗台边", "on a low windowsill by the window"),
+    ("酒店套房大床", "on a large bed in a hotel suite"),
+    ("情趣圆床", "on a round bed with soft satin covers"),
+    ("吊椅", "in a hanging wicker egg chair"),
+    ("秋千椅", "on an indoor swing chair"),
+    ("贵妃榻", "on a long chaise longue"),
+    ("昏暗酒吧卡座", "in a dim bar booth"),
+    ("私人包厢", "in a private curtained lounge room"),
+    ("KTV包间沙发", "on the sofa of a private karaoke room"),
+    ("私人影院躺椅", "on a recliner in a private screening room"),
+    ("按摩床", "on a padded massage table"),
+    ("桑拿木屋", "in a wooden sauna cabin"),
+    ("试衣间", "in a fitting room with a full-length mirror"),
+    ("摄影棚私密区", "in a curtained private corner of a photo studio"),
+    ("丝绒幕布前", "in front of a velvet curtain backdrop"),
+    ("烛光房间", "in a room lit only by candlelight"),
+    ("花瓣床", "on a bed strewn with rose petals"),
+    ("落地窗城市夜景", "by floor-to-ceiling windows overlooking the city at night"),
+    ("镜面天花板房", "in a room with a mirrored ceiling"),
+    ("红情调灯光房", "in a room washed in dim red ambient light"),
+    ("暖光卧室", "in a bedroom under warm low lamp light"),
+    # 半室外 5
+    ("温泉私汤", "in a private hot spring bath"),
+    ("露天浴池", "in an open-air bathing pool"),
+    ("泳池边躺椅", "on a lounger beside a swimming pool"),
+    ("私人泳池", "at a private swimming pool"),
+    ("阳台夜景", "on a balcony at night with the city lights behind"),
+])
+
+# 情趣氛围：从 80 条氛围里挑张力向的 8 条，另加「暧昧古风」两条国风专用
+SENSUAL_MOODS = OrderedDict([
+    (UNSET, ""),
+    ("暧昧流动", "ambiguous tension"),
+    ("暗流涌动", "subtle undercurrents"),
+    ("张力十足", "highly charged tension"),
+    ("一触即发", "on the verge of eruption"),
+    ("危险气息", "dangerous aura"),
+    ("慵懒午后", "lazy afternoon mood"),
+    ("温柔以待", "tender atmosphere"),
+    ("浪漫唯美", "romantic dreamy mood"),
+    ("暧昧古风", "restrained classical intimacy, tension held in the gaze"),
+    ("缱绻旖旎", "languid intimate atmosphere, soft and lingering"),
+])
+
+SENSUAL_LIGHTS = OrderedDict([
+    (UNSET, ""),
+    ("烛光暖调", "warm candlelight as the only source"),
+    ("红调氛围光", "dim red ambient light"),
+    ("暖色灯带", "low warm light strips"),
+    ("落地窗城市夜景光", "city night light through floor-to-ceiling glass"),
+    ("蒸汽氤氲", "steam haze softening the light"),
+    ("月光", "cool moonlight through a lattice window"),
+])
+
+SENSUAL_LEVELS = OrderedDict([
+    ("轻微", "the sensual setting is only implied, the mood carried by light and fabric"),
+    ("中等", "the sensual setting is clearly readable in the frame"),
+    ("浓烈", "the sensual setting dominates the frame, fabric and light doing the work"),
+])
+
+SENSUAL_PROPS = OrderedDict([
+    ("无", ""),
+    (UNSET, ""),
+    ("丝绸眼罩", "a silk sleep mask held loosely in one hand"),
+    ("蕾丝手套", "lace gloves"),
+    ("羽毛", "a soft feather resting against the skin"),
+    ("蜡烛", "a lit candle on the side"),
+    ("花瓣", "rose petals scattered nearby"),
+])
+
+PRIVACY = OrderedDict([
+    (UNSET, ""),
+    ("私密空间", "a clearly private interior space"),
+    ("半开放", "a semi-open space with the outside just visible"),
+])
+
+FABRIC_FEELS = OrderedDict([
+    (UNSET, ""),
+    ("丝绸", "smooth silk"),
+    ("纱", "sheer gauze"),
+    ("蕾丝", "lace"),
+    ("毛皮", "soft fur"),
+])
 
 # ---------------------------------------------------------------------------
 # 八、彩绘种类 · 部位与图案
@@ -1029,13 +1128,43 @@ NEGATIVE_BASE = (
     "misplaced pattern across the wrong body part"
 )
 
+# ---------------------------------------------------------------------------
+# 「出图类型 = 写真」专用：完全不提人体彩绘
+# ---------------------------------------------------------------------------
+PHOTO_MODE_NOTE = ("写真模式：载体 / 部位 × 图案 / 题材层 / 配色技法 / 留白金饰文字 / 构图 全部不参与，"
+                   "负向改为「无彩绘」专用词；要画图案请把「出图类型」切回彩绘。")
+
+PHOTO_QUALITY_TAIL = (
+    "professional portrait photography, clean bare skin with natural complexion, "
+    "highly detailed, real skin pores visible, sharp focus on the face, honest colour"
+)
+
+PHOTO_NEGATIVE_BASE = (
+    "body paint, painted skin, pigment on skin, oil paint strokes, brush marks, "
+    "tattoo, sticker, decal, watermark, text, logo, neon colors, high saturation, "
+    "plastic skin, wax figure look, 3D render, CGI, anime, illustration, "
+    "distorted anatomy, extra fingers, deformed face, blurry, low resolution, "
+    "child, teen, minor"
+)
+
+# 写真题材里，这些彩绘专属下拉不参与出词（build 时会写进「参数说明」）
+PHOTO_IGNORED_FIELDS = (
+    "载体", "覆盖形式", "发光效果", "面积", "排布", "配色", "技法", "构图", "留白", "金饰", "文字",
+    "生成模式", "随机部位数",
+    "国风题材", "道教图式", "瑞兽灵禽", "植物仙草", "暗八仙", "仙境典故", "衣冠纹样",
+)
+
 # 「艺术向保护」开启时追加的负向词（不开情趣场景时才加）
 NEGATIVE_ART_GUARD = (
     "lingerie, bedroom setting, explicit nudity, spread legs, sexual act, "
     "provocative pose, cropped nudity"
 )
 
-# 情趣场景开启时的负向词 —— 已随情趣档一起隔离到 adult_sensual_data.py
+# 情趣场景开启时的负向词（保证不露骨、不出现器官特写）
+NEGATIVE_SENSUAL_GUARD = (
+    "explicit genital detail, exposed nipples, pornography, crude framing, "
+    "latex fetish costume, cheap red-light aesthetic, distorted limbs"
+)
 
 NEGATIVE_BY_CARRIER = {
     "人景合一彩绘": "visible outline mismatch, background blur breaking the camouflage",
@@ -1048,6 +1177,151 @@ COMPLIANCE = OrderedDict([
     ("已确认成年授权", "adult model, consensual art project"),
     ("未确认", "adult model"),
 ])
+
+
+# ---------------------------------------------------------------------------
+# 十二、动作姿势库（按体位单独分类：健身 / 体操 / 一字马 / 融合）
+# 来源：用户上传的四份姿势清单（健身 35 / 体操 30 / 一字马 16 / 融合 33 体式 × 3）
+# 英文片段承自 ComfyUI-BodyPaintStudio 的同一批清单，逐条对应，未新增名字。
+# ---------------------------------------------------------------------------
+
+POSES_FITNESS = OrderedDict([
+    ('卧推', 'lying on a bench pressing a barbell up from the chest'),
+    ('弓步转体', 'a lunge with the torso twisting over the front leg'),
+    ('蹲到底', 'a full-depth squat taken all the way down'),
+    ('钻石俯卧撑', 'diamond push-ups with the hands close together under the chest'),
+    ('平板支撑', 'a forearm plank held with the body in one straight line'),
+    ('罗马硬拉', 'a romanian deadlift, hinging at the hips with the bar close to the legs'),
+    ('双杠臂屈伸', 'dips on parallel bars with the elbows bending behind the body'),
+    ('俯卧撑', 'push-ups in a straight plank with the elbows tracking back'),
+    ('壶铃深蹲', 'a squat holding a kettlebell at the chest'),
+    ('悬垂举腿', 'hanging from a bar with both legs raised in front'),
+    ('硬拉', 'a conventional deadlift lifting the bar from the floor'),
+    ('壶铃摆荡', 'a kettlebell swing hiking the bell back then driving the hips forward'),
+    ('卷腹', 'crunches with the shoulder blades lifting off the floor'),
+    ('杯式深蹲', 'a goblet squat holding a weight at the chest'),
+    ('硬拉锁定', 'a deadlift at lockout, standing tall with the bar at the hips'),
+    ('侧平板', 'a side plank propped on one forearm with the body in one line'),
+    ('臀推', 'a hip thrust with the upper back on a bench and the hips driven up'),
+    ('相扑深蹲', 'a sumo squat with the feet wide and the toes turned out'),
+    ('臀桥', 'a glute bridge lying on the floor with the hips lifted'),
+    ('杠铃臀桥', 'a barbell glute bridge with the bar across the hips'),
+    ('单臂划船', 'a one-arm row with the torso hinged over and the elbow driving back'),
+    ('顶峰臀桥', 'a glute bridge held at the very top with the hips fully extended'),
+    ('站姿推举', 'a standing overhead press driving the bar straight up'),
+    ('深蹲', 'a barbell back squat with the hips sitting down between the heels'),
+    ('箭步蹲', 'a forward lunge with both knees bent to ninety degrees'),
+    ('保加利亚提膝', 'a bulgarian split squat with the back foot elevated, finishing in a knee raise'),
+    ('站姿硬拉', "a standing deadlift with the bar hanging at arm's length"),
+    ('引体向上', 'pull-ups hanging from a bar with the chin rising to it'),
+    ('两头起', 'a v-up crunch bringing the hands and feet together above the hips'),
+    ('单腿硬拉', 'a single-leg deadlift hinging forward with one leg lifted behind'),
+    ('俄罗斯转体', 'russian twists seated with the torso rotating side to side'),
+    ('保加利亚蹲', 'a bulgarian split squat with the back foot on a bench'),
+    ('俯身划船', 'a bent-over barbell row with the torso hinged forward'),
+    ('山羊挺身', 'a back extension arched over a bench'),
+    ('单腿蹲', 'a pistol squat down on one leg with the other held out in front'),
+])
+
+POSES_GYMNASTICS = OrderedDict([
+    ('团后两周', 'a double back tuck, both knees tucked to the chest through two rotations'),
+    ('下桥', 'a back bridge with hands and feet planted and the body arched over'),
+    ('前团两周', 'a double front tuck rotating forward with both knees tucked'),
+    ('前手翻', 'a front handspring over one hand into a landing'),
+    ('倒立转体', 'a pirouette in a handstand, turning while straight upside down'),
+    ('倒立', 'a straight handstand, body vertical over both hands'),
+    ('劈叉跳', 'a split jump with both legs opening wide in the air'),
+    ('屈体前空翻', 'a piked front flip with the body folded at the hips'),
+    ('托马斯', 'a thomas flair, legs circling around the body on the hands'),
+    ('腹弹背撑', 'a stomach bounce into a back support on the hands'),
+    ('羊跳', 'a sheep jump with the back arched and the heels drawn toward the head'),
+    ('慢起手倒立', 'a press to handstand, lifting the legs slowly to vertical'),
+    ('挺身跳', 'an arched jump with the chest opened and the legs trailing'),
+    ('侧手翻', 'a cartwheel over one hand to the side'),
+    ('结环跳', 'a ring jump with the back arched and the feet drawn toward the head'),
+    ('头手翻', 'a headspring rolling over the head onto the hands'),
+    ('控桥', 'a bridge held still with the body arched and the arms straight'),
+    ('肩肘倒立', 'a shoulder-elbow stand with the body vertical over the upper back'),
+    ('踺子后翻', 'a round-off into a back tuck'),
+    ('屈前两周', 'a double front pike rotating forward with the body folded'),
+    ('后桥转体', 'a back bridge twisting to one side'),
+    ('单腿平衡', 'a single-leg balance held still on one foot'),
+    ('团身空翻', 'a tucked flip with both knees drawn to the chest'),
+    ('分腿前翻', 'a straddle front rotation with the legs opened wide'),
+    ('后手翻', 'a back handspring onto the hands and over'),
+    ('燕式平衡', 'an arabesque, standing on one leg with the other lifted high behind and the torso level'),
+    ('旋子转体', 'a butterfly twist, spinning horizontally through the air'),
+    ('侧空翻', 'an aerial cartwheel, a no-hands side flip'),
+    ('直体后空翻', 'a layout back flip with the body kept straight'),
+    ('直体侧空', 'a layout side flip with the body kept straight'),
+])
+
+POSES_SPLIT = OrderedDict([
+    ('空中一字马', 'an aerial split with both legs opened wide in the air'),
+    ('对墙竖叉左', 'a front split with the left leg forward, using the wall for support'),
+    ('竖叉左前', 'a full front split with the left leg forward and the right leg straight back'),
+    ('俯卧横叉', 'a middle split lying face down with both legs opened to the sides'),
+    ('蹬墙一字马', 'a split driven up against the wall'),
+    ('仰卧竖叉左', 'a supine front split with the left leg lifted straight overhead'),
+    ('蹬墙一字马左', 'a split pressed against the wall with the left leg leading'),
+    ('坐地横叉', 'a seated middle split with both legs opened wide on the floor'),
+    ('对墙横叉', 'a middle split taken against the wall'),
+    ('对墙竖叉右', 'a front split with the right leg forward, using the wall for support'),
+    ('竖叉右前', 'a full front split with the right leg forward and the left leg straight back'),
+    ('站立一字马', 'a standing split with one leg lifted high and the torso folding toward it'),
+    ('单腿站立劈叉', 'a one-leg standing split, supporting on one foot with the other raised straight up'),
+    ('倒立一字马', 'a split held upside down in a handstand'),
+    ('站立一字马右', 'a standing split with the right leg lifted high'),
+    ('仰卧竖叉右', 'a supine front split with the right leg lifted straight overhead'),
+])
+
+FUSION_ACTS = OrderedDict([
+    ('阴道', "with a man's erect penis fully inserted into her vagina"),
+    ('阴道深处', "with a man's erect penis driven deep into her vagina, its tip pressed against her cervix"),
+    ('肛门', "with a man's erect penis fully inserted into her anus"),
+])
+
+# 融合姿势：体式名 -> 体式英文（插入方式在 builder 里按情趣开关决定是否拼上）
+FUSION_POSE_EN = OrderedDict([
+    ('仰卧竖叉右', 'a supine front split with the right leg lifted straight overhead'),
+    ('仰卧竖叉左', 'a supine front split with the left leg lifted straight overhead'),
+    ('竖叉右前', 'a full front split with the right leg forward and the left leg straight back'),
+    ('竖叉左前', 'a full front split with the left leg forward and the right leg straight back'),
+    ('空中一字马', 'an aerial split with both legs opened wide in the air'),
+    ('坐地横叉', 'a seated middle split with both legs opened wide on the floor'),
+    ('对墙横叉', 'a middle split taken against the wall'),
+    ('倒立一字马', 'a split held upside down in a handstand'),
+    ('蹬墙一字马', 'a split driven up against the wall'),
+    ('蹬墙一字马左', 'a split pressed against the wall with the left leg leading'),
+    ('单腿站立劈叉', 'a one-leg standing split, supporting on one foot with the other raised straight up'),
+    ('劈叉跳', 'a split jump with both legs opening wide in the air'),
+    ('深蹲', 'a barbell back squat with the hips sitting down between the heels'),
+    ('相扑深蹲', 'a sumo squat with the feet wide and the toes turned out'),
+    ('保加利亚蹲', 'a bulgarian split squat with the back foot on a bench'),
+    ('保加利亚提膝', 'a bulgarian split squat with the back foot elevated, finishing in a knee raise'),
+    ('站姿硬拉', "a standing deadlift with the bar hanging at arm's length"),
+    ('俯身划船', 'a bent-over barbell row with the torso hinged forward'),
+    ('平板支撑', 'a forearm plank held with the body in one straight line'),
+    ('顶峰臀桥', 'a glute bridge held at the very top with the hips fully extended'),
+    ('控桥', 'a bridge held still with the body arched and the arms straight'),
+    ('轮式', 'wheel pose, lying back with hands and feet planted and the whole body arched'),
+    ('桥式', 'bridge pose, lying on the back with feet planted and the hips lifted'),
+    ('燕式平衡', 'an arabesque, standing on one leg with the other lifted high behind and the torso level'),
+    ('乌鸦式', 'crow pose, both hands planted with the knees resting on the upper arms and the heels lifted'),
+    ('鱼式', 'fish pose, lying back with the chest arched high and the head dropped back'),
+    ('鹰式', 'eagle pose, standing on one leg with the other wrapped around it and both arms interlocked in front'),
+    ('鸽王式', 'pigeon pose, one leg folded in front, the other bent up behind and caught by the hand, chest lifted'),
+    ('犁式', 'plow pose, lying on the back with both legs carried over the head to the floor behind'),
+    ('束角式', 'bound angle pose, seated with the soles of the feet together and the knees falling open'),
+    ('蜥蜴式', 'lizard pose, front leg in a deep lunge with the back knee down and both hands on the mat'),
+    ('舞王式', 'dancer pose, standing on one leg with the other bent up behind and caught by the same-side hand'),
+    ('托马斯', 'a thomas flair, legs circling around the body on the hands'),
+])
+
+POSES_FUSION = OrderedDict()
+for _pose in FUSION_POSE_EN:
+    for _act in FUSION_ACTS:
+        POSES_FUSION['%s·%s' % (_pose, _act)] = (FUSION_POSE_EN[_pose], FUSION_ACTS[_act])
 
 # ---------------------------------------------------------------------------
 # 十一、组合方案（一键预设；只覆盖「用户没改过」的字段）
